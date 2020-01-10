@@ -18,3 +18,22 @@ A collection of interesting papers on the multi agent path finding problem (mapf
 
 #### MAPF on real robots:
 * http://svancara.net/files/iberamia2018.pdf
+
+### Neural Network Approach:
+* https://arxiv.org/abs/1912.06095
+
+### Auction-Based Approach:
+* https://arxiv.org/abs/1909.08290v1
+
+### Considering kinematic constraints:
+* https://arxiv.org/pdf/1706.09347.pdf
+* https://www.ijcai.org/proceedings/2017/0684.pdf
+* http://idm-lab.org/bib/abstracts/papers/icaps16.pdf
+* https://arxiv.org/abs/1812.06355
+
+### Robustness:
+* https://arxiv.org/abs/1612.05309
+* http://www.aamas-conference.org/Proceedings/aamas2018/pdfs/p1862.pdf
+
+### Using Highways:
+* https://www.ijcai.org/Proceedings/16/Papers/563.pdf
