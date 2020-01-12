@@ -4,4 +4,4 @@ _source: [Multi-Agent Path Finding – An Overview, by Roni Stern, 14 October 20
 
 ## Decentralized algorithms
 
-[Decentralized MAPF](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/docs/MAPF_Decentralized.pdf)
+[Decentralized MAPF](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/docs/MAPF_Decentralized.pdf)_
