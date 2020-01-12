@@ -4,4 +4,4 @@ _source: [Multi-Agent Path Finding – An Overview, by Roni Stern, 14 October 20
 
 ## Decentralized algorithms
 
-![Decentralized MAPF](docs/MAPF_Decentralized.pdf "Decentralized MAPF")
+[Decentralized MAPF](docs/MAPF_Decentralized "Decentralized MAPF")
