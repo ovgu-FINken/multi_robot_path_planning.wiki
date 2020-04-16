@@ -1,9 +1,0 @@
-# Implemented Algorithms
-Here you can find information on the algorithms implemented for multi-robot pathfinding and collision avoidance.
-
-Select:
-|Name | short description |
-:-- | --:
-[Collvoid](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid) | decentralised approach using move_base navigation with a modified version of DWA local planner advanced with [HRVOS](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results),
-[Cocktail party]() | decentralised approach using reactive navigation 
-[Iffat?]() | decentralised approach

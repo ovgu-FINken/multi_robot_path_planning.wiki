@@ -1,5 +1,4 @@
-# Research Results
-## First address for your research on MAPF problem and algorithms: 
+## First address for your research on MAPF
 * [MAPF.info](http://mapf.info/index.php/Main/Publications)
 
 ## Overview of Centralised and Decentralised Algorithms
@@ -17,7 +16,7 @@
 * [Capturing_connectivity_Cfree_graph.pdf](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050789/Capturing_connectivity_Cfree_graph.pdf)
 
 
-## Paper Pool
+## Paper Pool on MAPF-Approaches
 ### Benchmark Papers
 * http://idm-lab.org/bib/abstracts/papers/socs19a.pdf
 * http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.592.5918&rep=rep1&type=pdf

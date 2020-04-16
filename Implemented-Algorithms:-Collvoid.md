@@ -1,20 +1,18 @@
-# Collvoid Algorithm for Multi-robot path planning and collision avoidance
-Welcome to the multi-robots path planning with Collvoid Algorithm!
+Welcome to multi-robot path planning and collision avoidance with the Collvoid algorithm!
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
-- [Collvoid Algorithm for Multi-robot path planning and collision avoidance](#collvoid-algorithm-for-multi-robot-path-planning-and-collision-avoidance)
-  - [Introduction](#introduction)
-  - [Theoretical Principles](#theoretical-principles)
-  - [Implementation](#implementation)
-    - [Packages](#packages)
-    - [Params](#params)
-    - [Nodes and Topics](#nodes-and-topics)
-  - [Benchmark Results](#benchmark-results)
-    - [Settings](#settings)
-    - [TB3 World](#tb3-world)
-    - [Maze World](#maze-world)
-    - [Warehouse 1 World](#warehouse-1-world)
-    - [Warehouse 2 World](#warehouse-2-world)
+- [Introduction](#introduction)
+- [Theoretical Principles](#theoretical-principles)
+- [Implementation](#implementation)
+  - [Packages](#packages)
+  - [Params](#params)
+  - [Nodes and Topics](#nodes-and-topics)
+- [Benchmark Results](#benchmark-results)
+  - [Settings](#settings)
+  - [TB3 World](#tb3-world)
+  - [Maze World](#maze-world)
+  - [Warehouse 1 World](#warehouse-1-world)
+  - [Warehouse 2 World](#warehouse-2-world)
 <!-- TOC END -->
 
 ## Introduction

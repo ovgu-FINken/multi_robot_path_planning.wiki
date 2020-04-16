@@ -1,7 +1,5 @@
 # Multi-Robot Path Planning
-Welcome to the multi_robot_path_planning wiki! 
-
-Here you can find useful information concerning ROS, the multi-robot path planning project, and its results.
+Welcome to the wiki of the multi-robot path planning project!
 
 ## Content:
 * [ROS Introduction](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/ROS-Introduction)

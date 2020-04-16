@@ -1,7 +1,0 @@
-# Implemented Algorithms
-Here you can find information on the algorithms implemented for multi-robot pathfinding and collision avoidance.
-
-Select:
-* [Collvoid](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid): uses move_base, and an modified HRVOS,
-* [Cocktail party]() - reactive
-* []
