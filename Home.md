@@ -1,13 +1,9 @@
-Welcome to the multi_robot_path_planning wiki!
+# Multi-Robot Path Planning
+Welcome to the multi_robot_path_planning wiki! 
 
-Here, we will document important information that is worth sharing, e.g. interesting papers, procedures and how tos. Feel free to add.
-
+Here you can find useful information concerning ROS, the multi-robot path planning project, and its results.
 
 ## Content:
-
-* [Paper Pool](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Paper-Pool)
-* [Research Results on MAPF algorithms](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results:-MAPF-problem-algorithms)
-* [Research Results on Map Representation](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results:-Map-Representation)
-
-
-* Implementation (to be continued...)
+* [ROS Introduction](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/ROS-Introduction)
+* [Research Results](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results)
+* [Implemented Algorithms](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms)
