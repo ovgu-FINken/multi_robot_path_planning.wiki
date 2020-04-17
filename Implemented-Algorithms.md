@@ -1,4 +1,4 @@
-Here you can find information on the algorithms implemented for multi-robot pathfinding and collision avoidance.
+Here you can find information on the algorithms implemented and evaluated.
 
 Select for further details:
 | Name                                                                                                       | topology      | move_base | path planning & collision avoidance   |

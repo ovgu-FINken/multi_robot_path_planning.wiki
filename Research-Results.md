@@ -1,52 +1,64 @@
-## First address for your research on MAPF
+## Multi-agent pathfinding (MAPF)
+
+
+#### Perfect Introduction to MAPF
+* [Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks](https://arxiv.org/abs/1906.08291)
+* [AI Buzzwords Explained: Multi-Agent Path Finding (MAPF)](https://sigai.acm.org/static/aimatters/3-3/AIMatters-3-3-05-Ma.pdf)
+* [Multi-Agent Path Finding – An Overview](https://link.springer.com/chapter/10.1007%2F978-3-030-33274-7_6)
+
+#### First address for a *thorough* research 
 * [MAPF.info](http://mapf.info/index.php/Main/Publications)
 
-## Overview of Centralised and Decentralised Algorithms
-### Centralised algorithms
+#### Mindmap on Centralised algorithms
 [[/images/MAPF-algorithms.png]]
 
 *source: [Multi-Agent Path Finding – An Overview, by Roni Stern, 14 October 2019](https://link.springer.com/chapter/10.1007%2F978-3-030-33274-7_6)*
 
-### Decentralized algorithms
-* [MAPF Decentralized Diagram](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050775/MAPF_Decentralized.pdf)
-* [Additions MAPF Decentralized](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050777/Summary_Distributed_Algorithms.pdf)
+#### Mindmap on Decentralized algorithms
+* [Mindmap](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050775/MAPF_Decentralized.pdf)
+* [Additions](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050777/Summary_Distributed_Algorithms.pdf)
+
+#### Neural Network Approach:
+* [Graph Neural Networks for Decentralized Multi-Robot Path Planning](https://arxiv.org/abs/1912.06095)
+
+#### Auction-Based Approach:
+* [SPARCAS: A Decentralized, Truthful Multi-Agent Collision-free Path Finding Mechanism](https://arxiv.org/abs/1909.08290v1)
+
+
+## Multi-*robot* pathfinding 
+The biggest difference between multi-agent and multi-robot pathfinding is the neglection or rather consideration of the following real-world issues:
+- Kinematic constraints (like differential drive)
+- Continuity of time
+- Continuity of space
+- Localisation error 
+- Execution error (robustness)
+- ...
+
+The following papers address one or more of these issues:
+- [Generalizations of Multi-Agent Path Finding to Real-World Scenarios](https://arxiv.org/abs/1702.05515)
+
+#### Robustness:
+* [Multi-Agent Path Finding with Delay Probabilities](https://arxiv.org/abs/1612.05309)
+* [Probabilistic Robust Multi-Agent Path Finding](http://idm-lab.org/bib/abstracts/papers/icaps20b.pdf)
+
+#### Considering kinematic constraints:
+* https://arxiv.org/pdf/1706.09347.pdf
+* https://www.ijcai.org/proceedings/2017/0684.pdf
+* http://idm-lab.org/bib/abstracts/papers/icaps16.pdf
+* https://arxiv.org/abs/1812.06355
+
+#### MAPF with real robots:
+* http://svancara.net/files/iberamia2018.pdf
+ 
+#### Using Highways:
+* [Bounded Suboptimal Multi-AgentPath Finding Using Highways](https://www.ijcai.org/Proceedings/16/Papers/563.pdf)
+
 
 ## Methods of Map Representation
 * [Voronoi_Graph_ROS.pdf](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050788/Voronoi_Graph_ROS.pdf)
 * [Capturing_connectivity_Cfree_graph.pdf](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050789/Capturing_connectivity_Cfree_graph.pdf)
 
 
-## Paper Pool on MAPF-Approaches
-### Benchmark Papers
-* http://idm-lab.org/bib/abstracts/papers/socs19a.pdf
-* http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.592.5918&rep=rep1&type=pdf
-
-### Review/Survey Paper to get the universe of algorithms sorted:
-* https://link.springer.com/chapter/10.1007%2F978-3-030-33274-7_6
-* https://sigai.acm.org/static/aimatters/3-3/AIMatters-3-3-05-Ma.pdf
-* https://arxiv.org/pdf/1906.08291.pdf
-
-### MAPF with real robots:
-* http://svancara.net/files/iberamia2018.pdf
-
-### Neural Network Approach:
-* https://arxiv.org/abs/1912.06095
-
-### Auction-Based Approach:
-* https://arxiv.org/abs/1909.08290v1
-
-### Considering kinematic constraints:
-* https://arxiv.org/pdf/1706.09347.pdf
-* https://www.ijcai.org/proceedings/2017/0684.pdf
-* http://idm-lab.org/bib/abstracts/papers/icaps16.pdf
-* https://arxiv.org/abs/1812.06355
-
-### Robustness:
-* https://arxiv.org/abs/1612.05309
-* http://www.aamas-conference.org/Proceedings/aamas2018/pdfs/p1862.pdf
-
-### Using Highways:
-* https://www.ijcai.org/Proceedings/16/Papers/563.pdf
-
-
-*to be continued ...*
+## Benchmark Papers
+* [Multi-Agent Pathfinding: Definitions, Variants, and Benchmarks](https://arxiv.org/abs/1906.08291)
+* [Benchmarks for Grid-Based Pathfinding](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.592.5918&rep=rep1&type=pdf)

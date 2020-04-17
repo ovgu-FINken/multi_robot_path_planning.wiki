@@ -1,7 +1,6 @@
 Welcome to multi-robot path planning and collision avoidance with the Collvoid algorithm!
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
-- [Introduction](#introduction)
 - [Theoretical Principles](#theoretical-principles)
 - [Implementation](#implementation)
   - [Packages](#packages)
@@ -15,11 +14,8 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [Warehouse 2 World](#warehouse-2-world)
 <!-- TOC END -->
 
-## Introduction
-...
-
 ## Theoretical Principles
-...
+... 
 
 ## Implementation
 ...
