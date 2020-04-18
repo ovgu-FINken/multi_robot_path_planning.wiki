@@ -1,6 +1,7 @@
 Welcome to multi-robot path planning and collision avoidance with the Collvoid algorithm!
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
+- [Introduction](#introduction)
 - [Theoretical Background](#theoretical-background)
   - [Velocity Obstacles](#velocity-obstacles)
   - [Collvoid](#collvoid)
@@ -9,7 +10,8 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [Changes to the Original](#changes-to-the-original)
   - [Packages](#packages)
   - [Params](#params)
-  - [Nodes and Topics](#nodes-and-topics)
+  - [Nodes and Topics (rqt)](#nodes-and-topics-rqt)
+  - [Introspection (RViz)](#introspection-rviz)
 - [Benchmark Results](#benchmark-results)
   - [Settings](#settings)
   - [TB3 World](#tb3-world)
@@ -18,8 +20,16 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [Warehouse 2 World](#warehouse-2-world)
 <!-- TOC END -->
 
+## Introduction
+During the research, also the multi_robot_collision_avoidance ROS packages has been found (see [Research Results](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results)).
+Since this package was developed based on ROS Indigo distribution, it had to be migrated to Melodic and afterwards, adapted to the project's needs.
+
+The core of Collvoid is the utilization of so called velocity obstacles. 
+That is why the following sections will first give a short overview of theoretical-background, while the remainder is explaining the actual code.
+Lastly, the evaluation results of the benchmark executed with Collvoid are listed.
+
+
 ## Theoretical Background
-The core of Collvoid is the utilization of so called velocity obstacles. The following sections provide an overview of their definition and application.
 
   ### Velocity Obstacles
   A velocity obstacle (VO) [`6`] is the set of all velocities of one robot that will result in a collision with a second robot (assuming that the other robot maintains its current velocity). 
@@ -44,8 +54,7 @@ The core of Collvoid is the utilization of so called velocity obstacles. The fol
   * on-board localization and 
   * local inter-robot communication to share information  about  position and velocity.
 
-  With this data the  velocity  obstacle  representation  is build using HRVOs.
-  [`1`] 
+  With this data the  velocity  obstacle  representation  is build, namely HRVOs. [`1`] 
   
 
 [//]: # (TODO!!)
@@ -62,33 +71,40 @@ The core of Collvoid is the utilization of so called velocity obstacles. The fol
 [//]: # ([Clearpath:  Highly  parallel  collision  avoidance  for  multi-agent  simulation])
 
   ### References
-  [`1`] [Collision Avoidance under Bounded Localization Uncertainty](https://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8F3E9E890F75DB73DDADFED3FAFAA74D?doi=10.1.1.471.5269&rep=rep1&type=pdf)
-
-  [`2`] [Reciprocal n-body Collision Avoidance](http://gamma.cs.unc.edu/ORCA/publications/ORCA.pdf)
-
-  [`3`] [Optimal Reciprocal Collision Avoidance for Multiple Non-Holonomic Robots](https://s3-us-west-1.amazonaws.com/disneyresearch/wp-content/uploads/20140726232515/alonsomora10dars_paper1.pdf)
-
-  [`4`] [The Hybrid Reciprocal Velocity Obstacle](http://gamma.cs.unc.edu/HRVO/HRVO-T-RO.pdf)
-
-  [`5`] [Reciprocal  velocity obstacles  for  real-time  multi-agent  navigation](http://gamma.cs.unc.edu/RVO/icra2008.pdf)
-
-  [`6`] [Motion  Planning in  Dynamic  Environments  using Velocity   Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
+* [`1`] [Collision Avoidance under Bounded Localization Uncertainty](https://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8F3E9E890F75DB73DDADFED3FAFAA74D?doi=10.1.1.471.5269&rep=rep1&type=pdf)
+* [`2`] [Reciprocal n-body Collision Avoidance](http://gamma.cs.unc.edu/ORCA/publications/ORCA.pdf)
+* [`3`] [Optimal Reciprocal Collision Avoidance for Multiple Non-Holonomic Robots](https://s3-us-west-1.amazonaws.com/disneyresearch/wp-content/uploads/20140726232515/alonsomora10dars_paper1.pdf)
+* [`4`] [The Hybrid Reciprocal Velocity Obstacle](http://gamma.cs.unc.edu/HRVO/HRVO-T-RO.pdf)
+* [`5`] [Reciprocal  velocity obstacles  for  real-time  multi-agent  navigation](http://gamma.cs.unc.edu/RVO/icra2008.pdf)
+* [`6`] [Motion  Planning in  Dynamic  Environments  using Velocity   Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
 
 ## Implementation
-In Collvoid these are shared on a topic. 
-...
+The major issue with the Collvoid algorithm is the lack of handling static obstacles.
+That is why it was integrated into the Dynamic Window Approach ([DWA](https://wiki.ros.org/dwa_local_planner)) local planner plugin for the move base.
+As a global planner the [navfn](https://wiki.ros.org/navfn) plugin was chosen.
 
   ### Changes to the Original
+  - no stationary robots
+  - packages deleted like wiggle recovery or experimental stuff
+  - static layer
+  - changes of topic names
+  - Gazebo instead of Stage
+
+
   ### Packages
   ...
-
+  
   ### Params
   ...
 
-  ### Nodes and Topics
+  ### Nodes and Topics (rqt)
   ...
 
+  ### Introspection (RViz)
 
+  [[/collvoid_res/Screenshot from 2020-04-18 22-41-23.png]]
+
+  [[/collvoid_res/Screenshot from 2020-04-18 22-41-53.png]]
 
 
 

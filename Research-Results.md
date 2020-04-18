@@ -42,10 +42,9 @@ The following papers address one or more of these issues:
 * [Probabilistic Robust Multi-Agent Path Finding](http://idm-lab.org/bib/abstracts/papers/icaps20b.pdf)
 
 #### Considering kinematic constraints:
-* https://arxiv.org/pdf/1706.09347.pdf
-* https://www.ijcai.org/proceedings/2017/0684.pdf
-* http://idm-lab.org/bib/abstracts/papers/icaps16.pdf
-* https://arxiv.org/abs/1812.06355
+* [Multi-Agent Path Finding with Kinematic Constraints for Robotic Mobile Fulfillment Systems](https://arxiv.org/pdf/1706.09347.pdf)
+* [Summary: Multi-Agent Path Finding with Kinematic Constraints (MAPF-POST)](https://www.ijcai.org/proceedings/2017/0684.pdf)
+* [Lifelong Path Planning with Kinematic Constraints for Multi-Agent Pickup and Delivery](https://arxiv.org/abs/1812.06355)
 
 #### MAPF with real robots:
 * http://svancara.net/files/iberamia2018.pdf
