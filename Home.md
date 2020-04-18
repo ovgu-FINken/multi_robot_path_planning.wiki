@@ -3,9 +3,11 @@ Welcome to the wiki of the multi-robot path planning (MRPP) project!
 
 ## Objective
 Although there are numerous theoretical approaches for the multi-agent pathfinding (MAPF) problem, there are only few implemented and tested on robots. 
-The purpose of this project is to bridge this gap through researching, implementing, and evaluating different algorithms that allow multi-*robot* path planning and collision avoidance.
+The purpose of this project is to bridge this gap through researching, implementing, and evaluating different algorithms that allow multi-*robot* path planning and collision avoidance. 
 
-
+## General Conditions
+As a first milestone, the execution and evaluation is simulated only. In future work, some of the developed programs are supposed to be executed on real robots.
+Additionally to the motion planning algorithm, the topology for information processing as well as communication can be chosen freely. The localization is done using the "adaptive Monte Carlo localization" (AMCL) approach by means of odometry.
 
 ## Strategy
 The first step was to conduct a thorough research on existing multi-agent and multi-robot algorithms as well as possible map representations. The results were systematized and summarized in [research results](#Research-Results) section.

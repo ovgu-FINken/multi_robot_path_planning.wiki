@@ -32,8 +32,8 @@ The biggest difference between multi-agent and multi-robot pathfinding is the ne
 - Continuity of space
 - Localisation error 
 - Execution error (robustness)
-- ...
 
+### Paper
 The following papers address one or more of these issues:
 - [Generalizations of Multi-Agent Path Finding to Real-World Scenarios](https://arxiv.org/abs/1702.05515)
 
@@ -53,6 +53,9 @@ The following papers address one or more of these issues:
 #### Using Highways:
 * [Bounded Suboptimal Multi-AgentPath Finding Using Highways](https://www.ijcai.org/Proceedings/16/Papers/563.pdf)
 
+### ROS packages
+- [multi_robot_collision_avoidance](http://wiki.ros.org/multi_robot_collision_avoidance) --> used in [Collvoid (melodic distro)](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid)
+- [tuw_multi_robot](https://wiki.ros.org/tuw_multi_robot)
 
 ## Methods of Map Representation
 * [Voronoi_Graph_ROS.pdf](https://github.com/ovgu-FINken/multi_robot_path_planning/files/4050788/Voronoi_Graph_ROS.pdf)
