@@ -58,7 +58,8 @@ The core of Collvoid is the utilization of so called velocity obstacles. The fol
 [//]: # (on the  intersection  of  two  line  segments  of  any  two  velocity obstacle, or )
 [//]: # (the projection of the preferred velocity ontothe closest leg of each velocity obstacle. )
   
-[//]: # (All points that arewithin another obstacle are discarded and from the remainingset  the  one  closest  to  the  preferred  velocity  is  selected.  [Clearpath:  Highly  parallel  collision  avoidance  for  multi-agent  simulation]()
+[//]: # (All points that are within another obstacle are discarded and from the remainingset  the  one  closest  to  the  preferred  velocity  is  selected. )
+[//]: # ([Clearpath:  Highly  parallel  collision  avoidance  for  multi-agent  simulation])
 
   ### References
   [`1`] [Collision Avoidance under Bounded Localization Uncertainty](https://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8F3E9E890F75DB73DDADFED3FAFAA74D?doi=10.1.1.471.5269&rep=rep1&type=pdf)
