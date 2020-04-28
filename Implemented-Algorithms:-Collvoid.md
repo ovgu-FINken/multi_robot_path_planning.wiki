@@ -5,6 +5,8 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 - [Theoretical Background](#theoretical-background)
   - [Velocity Obstacles](#velocity-obstacles)
   - [Collvoid](#collvoid)
+    - [Naming](#naming)
+    - [Approach](#approach)
   - [References](#references)
 - [Implementation](#implementation)
   - [Changes to the Original](#changes-to-the-original)
@@ -41,47 +43,58 @@ Lastly, the evaluation results of the benchmark executed with Collvoid are liste
   Each robot is a **pro-active agent**, taking actions to avoid collisions. [...] Van den Berg et al. [`5`] introduced the **reciprocal  velocity  obstacle** to  address  reciprocity:  for  each pair of robots, one takes half of the responsibility to avoid the other. 
   RVO has since been extended to the **hybrid reciprocal velocity  obstacle** [`4`] to  overcome  ”reciprocal dances” that occur when robots cannot reach  independent agreement on which side to pass each other." [`1`]
 
-  Nevertheless, the velocity obstacle is the representation only. It has to be computed by an algorithm. 
+  Nevertheless, the velocity obstacle is the representation only.
+  The collision free velocities have to be computed by an algorithm.
   Therefore, the optimal reciprocal collision avoidance (**ORCA**, [`2`]) was developed. 
-  The Non-holonomic  optimal  reciprocal collision avoidance (**NH-ORCA**, [`3`]) adds kinematic and dynamic constraints. 
+  Its objective is to find the collision-free velocity that is closest to preferred, i.e. current, velocity.  
+  Based on that, the *Non-holonomic*  optimal  reciprocal collision avoidance (**NH-ORCA**, [`3`]) allows adding kinematic and dynamic constraints.
   This is necessary because "differential drive robots with only two motorized wheels are much more common [...] and can  only  accelerate and decelerate within certain dynamic constraints." [`1`]
 
   ### Collvoid 
-  In contrast to aforementioned approaches that are using global  positioning (e.g. overhead  tracking  camera) or assuming perfect sensing, the Collvoid approach combines the velocity obstacle approach with individual on-board localization (AMCL) and navigation 
+  #### Naming
+  The ROS package implements the algorithm described in [this](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf) paper
+  referred to as COCALU (Convex outline collision avoidance under localization uncertainty) [1].
+  This is because the code initially was the outcome of the Master thesis of Daniel Claes where the algorithm was called Collvoid (*coll*ision a*void*ance).
+  With each paper published a new name was introduced in order to distinguish the algorithms (CALU, COCALU etc.).
+  However in the code, the namespace "Collvoid" was maintained which is the reason for the same naming for this project.
+
+  #### Approach
+  In contrast to other approaches using global  positioning (e.g. overhead  tracking  camera) or assuming perfect sensing,
+  the Collvoid program combines the velocity obstacle approach with individual on-board localization (AMCL) and navigation.
   It is based on:
 
   * decentralized independent computation of actions,
-  * on-board localization and 
-  * local inter-robot communication to share information  about  position and velocity.
+  * on-board localization, and
+  * local inter-robot communication to share information  about  shape (footprint), position and velocity.
 
-  With this data the  velocity  obstacle  representation  is build, namely HRVOs. [`1`] 
-  
+  With this data the velocity  obstacle  representation  is build, namely HRVOs.
+  In order to approximate the real robot's footprint the shape of the particle cloud created by AMCL is used 
+  (instead  of  simplifying it to a circumscribed circle that is inflated depending on the localization uncertainty). 
+  For further details on how it is determined, please refer to the paper.
 
-[//]: # (TODO!!)
-[//]: # (**CALU** uses **non-holonomic  optimal  reciprocal**  collision  avoidance to  compute  collision  free  velocities  for disc-shaped  robots  with  kinematic  constraints.)
-
-[//]: # (Uncertainty in  localization  is  addressed  by  inflating  the  robot's  radius according to the particle distribution of adaptive monte carlo localization.)
-[//]: # (Convex outline collision avoidance under localization uncertainty,**COCALU**, as an exten-sion of CALU to address these shortcomings. COCALU usesthe same approach based on decentralized computation, on-board localization and local communication to share relevantshape, position and velocity data between robots. This datais  used  to  build  the  velocity  obstacle  representation  usingHRVOs  for  convex  footprints  in  combination  with  a  closeand error-bounded convex approximation of the localizationdensity distribution. **Instead of NH-ORCA, ClearPath** is employed to efficiently compute new collision-free velocitiesin the closed-loop controller.)
-
-[//]: # (  **ClearPath** follows the general idea that the collision-free  velocity  that  is  closest  to  preferred  velocity  is:  )
-[//]: # (on the  intersection  of  two  line  segments  of  any  two  velocity obstacle, or )
-[//]: # (the projection of the preferred velocity ontothe closest leg of each velocity obstacle. )
-  
-[//]: # (All points that are within another obstacle are discarded and from the remainingset  the  one  closest  to  the  preferred  velocity  is  selected. )
-[//]: # ([Clearpath:  Highly  parallel  collision  avoidance  for  multi-agent  simulation])
+  To compute new collision-free velocities, instead of NH-ORCA (see section [Velocity Obstacles](#velocity-obstacles)), another algorithm called **ClearPath** [`7`] is employed.
+  Here, the velocity chosen is either "on the intersection of two line segments of any two velocity obstacle, 
+  or the projection of the preferred velocity onto the closest leg of each velocity obstacle. 
+  [`1`]
 
   ### References
-* [`1`] [Collision Avoidance under Bounded Localization Uncertainty](https://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8F3E9E890F75DB73DDADFED3FAFAA74D?doi=10.1.1.471.5269&rep=rep1&type=pdf)
+* [`1`] [Collision Avoidance under Bounded Localization Uncertainty](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf)
 * [`2`] [Reciprocal n-body Collision Avoidance](http://gamma.cs.unc.edu/ORCA/publications/ORCA.pdf)
 * [`3`] [Optimal Reciprocal Collision Avoidance for Multiple Non-Holonomic Robots](https://s3-us-west-1.amazonaws.com/disneyresearch/wp-content/uploads/20140726232515/alonsomora10dars_paper1.pdf)
 * [`4`] [The Hybrid Reciprocal Velocity Obstacle](http://gamma.cs.unc.edu/HRVO/HRVO-T-RO.pdf)
-* [`5`] [Reciprocal  velocity obstacles  for  real-time  multi-agent  navigation](http://gamma.cs.unc.edu/RVO/icra2008.pdf)
-* [`6`] [Motion  Planning in  Dynamic  Environments  using Velocity   Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
+* [`5`] [Reciprocal  velocity obstacles  for  real-time  multi-agent navigation](http://gamma.cs.unc.edu/RVO/icra2008.pdf)
+* [`6`] [Motion  Planning in  Dynamic  Environments using Velocity Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
+* [`7`] [Clearpath: Highly Parallel Collision Avoidance for Multi-Agent Simulation](http://gamma.cs.unc.edu/CA/ClearPath.pdf)
 
 ## Implementation
 The major issue with the Collvoid algorithm is the lack of handling static obstacles.
 That is why it was integrated into the Dynamic Window Approach ([DWA](https://wiki.ros.org/dwa_local_planner)) local planner plugin for the move base.
 As a global planner the [navfn](https://wiki.ros.org/navfn) plugin was chosen.
+
+  This is because the ROS package started as an outcome of the Master thesis of Daniel Claes but was developed further with each paper. 
+  Thus, there is still some legacy code left.    plus some experimental parts (e.g. for human tracking).
+
+
 
   ### Changes to the Original
   - no stationary robots
