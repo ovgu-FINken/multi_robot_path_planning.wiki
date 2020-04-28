@@ -9,6 +9,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
     - [Approach](#approach)
   - [References](#references)
 - [Implementation](#implementation)
+  - [Integration with ROS nav stack](#integration-with-ros-nav-stack)
   - [Changes to the Original](#changes-to-the-original)
   - [Packages](#packages)
   - [Params](#params)
@@ -87,22 +88,29 @@ Lastly, the evaluation results of the benchmark executed with Collvoid are liste
 * [`7`] [Clearpath: Highly Parallel Collision Avoidance for Multi-Agent Simulation](http://gamma.cs.unc.edu/CA/ClearPath.pdf)
 
 ## Implementation
-The major issue with the Collvoid algorithm is the lack of handling static obstacles.
-That is why it was integrated into the Dynamic Window Approach ([DWA](https://wiki.ros.org/dwa_local_planner)) local planner plugin for the move base.
-As a global planner the [navfn](https://wiki.ros.org/navfn) plugin was chosen.
+  ### Integration with ROS [nav stack](https://wiki.ros.org/navigation)
+  Since the Collvoid algorithm is designed to avoid collisions with other robots, its major issue is the lack of handling static and temporary obstacles of the environment.
+  That is why, it is integrated into the ROS [move_base](https://wiki.ros.org/move_base). Here, the following plugins are used:
+  * *local planner*: Dynamic Window Approach ([DWA](https://wiki.ros.org/dwa_local_planner)),
+  * *global planner*: [Navfn](https://wiki.ros.org/navfn).
 
-  This is because the ROS package started as an outcome of the Master thesis of Daniel Claes but was developed further with each paper. 
-  Thus, there is still some legacy code left.    plus some experimental parts (e.g. for human tracking).
+  By integrating it into the nav stack, the map representation is already incorporated ([costmap_2d](https://wiki.ros.org/costmap_2d)). 
+  An image of the world serves as the basis of the static layer, whereas the obstacle layer is created by using laser scanner information.
+  This includes static as well as dynamic obstacles.
 
+  Localization is done via [AMCL](https://wiki.ros.org/amcl).
 
 
   ### Changes to the Original
+  - Migration to melodic
   - no stationary robots
   - packages deleted like wiggle recovery or experimental stuff
   - static layer
   - changes of topic names
   - Gazebo instead of Stage
 
+  This is because the ROS package started as an outcome of the Master thesis of Daniel Claes but was developed further with each paper. 
+  Thus, there is still some legacy code left.    plus some experimental parts (e.g. for human tracking).
 
   ### Packages
   ...
