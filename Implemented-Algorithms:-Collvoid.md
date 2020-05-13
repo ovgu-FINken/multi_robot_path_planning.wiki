@@ -12,7 +12,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [Integration with ROS nav stack](#integration-with-ros-nav-stack)
   - [Changes to the Original](#changes-to-the-original)
   - [Packages](#packages)
-  - [Params](#params)
+  - [Parameters](#parameters)
   - [Nodes and Topics (rqt)](#nodes-and-topics-rqt)
   - [Introspection (RViz)](#introspection-rviz)
 - [Benchmark Results](#benchmark-results)
@@ -102,21 +102,67 @@ Lastly, the evaluation results of the benchmark executed with Collvoid are liste
 
 
   ### Changes to the Original
-  - Migration to melodic
-  - no stationary robots
-  - packages deleted like wiggle recovery or experimental stuff
-  - static layer
-  - changes of topic names
-  - Gazebo instead of Stage
+  The original ROS package [multi_robot_collision_avoidance](http://wiki.ros.org/multi_robot_collision_avoidance) is implemented with the ROS distribution *Indigo*, mainly written in C++.
+  In order to use it for this project, the code was migrated to the ROS distribution *Melodic*. 
+  Mainly, this included replacing deprecated methods, packages and libraries (e.g. tf to tf2, amcl and dwa code of melodic distro) as well as adjusting build files.
+  At this point, already some of the original components were discarded because they were not necessary for the project's purpose (e.g. experiments), 
+  or their features were already covered in another package (e.g. Gazebo simulation instead of Stage, recovery behavior).
 
-  This is because the ROS package started as an outcome of the Master thesis of Daniel Claes but was developed further with each paper. 
-  Thus, there is still some legacy code left.    plus some experimental parts (e.g. for human tracking).
+  After the code has been successfully compiled, a bunch of adaptions were necessary to run the code eventually (e.g. launch and shell scripts, topic names, parameters, tf-tree).
+  
+  ***Useful hint**: If `catkin build` doesn't work, use `catkin_make_isolated` instead. When the code successfully compiles that way, delete the "devel" folder and compile again with `catkin build`.*
+  
+  Moreover, the original map layers were modified such that a static layer is created, and laser scanner data is used to add obstacle information in the map. 
+  The map layer called "stationary_robots" on the other hand was removed since its purpose is no longer needed in our project's scenario. 
+  The original purpose was to overcome the detection problem in a multi-robot scenario where all robots have the same hight (homogeneous). 
+  Basically, they can only detect the others laser scanner which is significantly smaller than the robot in most cases. 
+  That's why, each robot's footprint (determined based on the AMCL point cloud) is written into in the costmap as an obstacle. 
+  Assuming such a scenario where robots cannot detect each other, and using VOs for collision avoidance, especially marking robots that are standing still (stationary) is important.
+  They don't create a VO which would eventually lead to a collision without the extra map layer.
+  
+  Anyways, this is not the case in this project: The laser scanner of the turtlebot3s are insignificantly smaller thant the robots footprint, so that, with the inflation layer, the robot is well represented in the map.
+  The determined footprint is still used for calculating the velocity obstacles.
+
+  ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
 
   ### Packages
-  ...
+  * collvoid_amcl: a modified version of amcl for collvoid purpose in order to publish a weighted particle cloud for calculating the footprint
+  * collvoid_benchmark: contains the goal_controller node 
+  * collvoid_controller: contains the 
+  * collvoid_dwa_local_planner
+  * collvoid_local_planner
+  * collvoid_msgs
+  * collvoid_srvs
+  * collvoid_turtlebot
+  * res 
+
   
-  ### Params
-  ...
+  ### Parameters
+  All parameters used can be found in `collvoid-melodic/collvoid_turtlebot/params/`.
+  
+  The move_base parameters are based on the ones provided in the [turtlebot3_navigation package](https://github.com/ROBOTIS-GIT/turtlebot3/tree/master/turtlebot3_navigation/param), some values are modified, though.
+  For costmap parameters of each layer please refer to the according links in [this](https://answers.ros.org/question/279148/costmap-parameters-navigation-stack/) forum entry. 
+  Some of the params local and global costmap have in common, others are defined separately.
+
+  A special collvoid parameter used in DWA planner:
+  * *collvoid_scale* -- float(0-24): The weight for the collvoid part of the cost function
+  
+  For collvoid_scoring_function and me_publisher have the following params in common: 
+  * *global_frame_id* -- string (tf frame): name of tf frame that is root
+  * *max_dist_vo* -- float: scaling collvoid_scoring_function
+  * *trunc_time* -- float (0-100): how much the HRVO gets truncated
+  * *use_truncation* -- boolean: truncate HRVO, else not
+  * *use_polygon_footprint* -- boolean: use footprint, else radius
+
+  For the me_publisher further params are set:
+  * holo_robot -- boolean: robot is holonomic, else is non-holonomic
+  * controlled -- boolean me_publisher is controlled by position_share_controller node, else not
+  * eps -- float: localization error (epsilon)
+  * publish_me_frequency -- float: how often the information about each robot is published
+
+
+  ??? what about the collvoid-config (dynamic reconfigure) 
+
 
   ### Nodes and Topics (rqt)
   ...
