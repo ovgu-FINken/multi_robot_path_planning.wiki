@@ -2,6 +2,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
 - [Introduction](#introduction)
+- [Disclaimer!](#disclaimer)
 - [Theoretical Background](#theoretical-background)
   - [Velocity Obstacles](#velocity-obstacles)
   - [Collvoid](#collvoid)
@@ -23,6 +24,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [Warehouse 2 World](#warehouse-2-world)
 <!-- TOC END -->
 
+
 ## Introduction
 During the research, also the multi_robot_collision_avoidance ROS packages has been found (see [Research Results](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results)).
 Since this package was developed based on ROS Indigo distribution, it had to be migrated to Melodic and afterwards, adapted to the project's needs.
@@ -31,9 +33,13 @@ The core of Collvoid is the utilization of so called velocity obstacles.
 That is why the following sections will first give a short overview of theoretical-background, while the remainder is explaining the actual code.
 Lastly, the evaluation results of the benchmark executed with Collvoid are listed.
 
+## Disclaimer!
+Due to the scope and complexity of the original ROS package its exact functioning could not be retraced entirely.
+That's why, the implemented program is **not verified**. 
+This means, the actual functionality of the code can differ from the theory aimed to achieve.
+Wherever possible, remarks were made.
 
 ## Theoretical Background
-
   ### Velocity Obstacles
   A velocity obstacle (VO) [`6`] is the set of all velocities of one robot that will result in a collision with a second robot (assuming that the other robot maintains its current velocity). 
   **Velocities outside the VO are collision-free.**
@@ -103,39 +109,38 @@ Lastly, the evaluation results of the benchmark executed with Collvoid are liste
 
   ### Changes to the Original
   The original ROS package [multi_robot_collision_avoidance](http://wiki.ros.org/multi_robot_collision_avoidance) is implemented with the ROS distribution *Indigo*, mainly written in C++.
-  In order to use it for this project, the code was migrated to the ROS distribution *Melodic*. 
-  Mainly, this included replacing deprecated methods, packages and libraries (e.g. tf to tf2, amcl and dwa code of melodic distro) as well as adjusting build files.
-  At this point, already some of the original components were discarded because they were not necessary for the project's purpose (e.g. experiments), 
+  In order to use it for this project, the code was **migrated to the ROS distribution *Melodic***. 
+  Mainly, this included replacing deprecated methods, packages and libraries (e.g. tf to tf2, amcl and dwa code of melodic distro) as well as adjusting build files.\
+  At this point, already some of the original **components were discarded** because they were not necessary for the project's purpose (e.g. experiments), 
   or their features were already covered in another package (e.g. Gazebo simulation instead of Stage, recovery behavior).
-
   After the code has been successfully compiled, a bunch of adaptions were necessary to run the code eventually (e.g. launch and shell scripts, topic names, parameters, tf-tree).
   
   ***Useful hint**: If `catkin build` doesn't work, use `catkin_make_isolated` instead. When the code successfully compiles that way, delete the "devel" folder and compile again with `catkin build`.*
   
-  Moreover, the original map layers were modified such that a static layer is created, and laser scanner data is used to add obstacle information in the map. 
-  The map layer called "stationary_robots" on the other hand was removed since its purpose is no longer needed in our project's scenario. 
-  The original purpose was to overcome the detection problem in a multi-robot scenario where all robots have the same hight (homogeneous). 
+  Moreover, the original **map layers were modified** such that a static layer is created, and laser scanner data is used to add obstacle information in the map. 
+  The map layer called "stationary_robots" on the other hand was removed (commented out) because its purpose is not needed in our project's scenario. 
+  If you wish to use it, please remove the comment signs in `costmap_common_params.yaml` and add the layer to the recovery behaviors in `move_base_params.yaml`. 
+  
+  *(More on stationary robots layer: The original purpose was to overcome the detection problem in a multi-robot scenario where all robots have the same hight (homogeneous). 
   Basically, they can only detect the others laser scanner which is significantly smaller than the robot in most cases. 
   That's why, each robot's footprint (determined based on the AMCL point cloud) is written into in the costmap as an obstacle. 
   Assuming such a scenario where robots cannot detect each other, and using VOs for collision avoidance, especially marking robots that are standing still (stationary) is important.
   They don't create a VO which would eventually lead to a collision without the extra map layer.
-  
   Anyways, this is not the case in this project: The laser scanner of the turtlebot3s are insignificantly smaller thant the robots footprint, so that, with the inflation layer, the robot is well represented in the map.
-  The determined footprint is still used for calculating the velocity obstacles.
+  The determined footprint is still used for calculating the velocity obstacles.)*
 
-  ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
 
   ### Packages
-  * collvoid_amcl: a modified version of amcl for collvoid purpose in order to publish a weighted particle cloud for calculating the footprint
-  * collvoid_benchmark: contains the goal_controller node 
-  * collvoid_controller: contains the 
-  * collvoid_dwa_local_planner
-  * collvoid_local_planner
-  * collvoid_msgs
-  * collvoid_srvs
-  * collvoid_turtlebot
-  * res 
+  ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
 
+  * collvoid_amcl: is the original amcl package modified such that weighted particle clouds are published (for the purpose of calculating the robots' footprint)
+  * collvoid_benchmark: contains the **goal_controller** linking the benchmark with the collvoid program
+  * collvoid_controller: contains the **position_share_controller** publishing to the stationary_robots topic and clearing_scan topic  
+  * collvoid_dwa_local_planner: is the original dwa planner package modified such that collvoid costs are considered, too (see collvoid_scoring_function)
+  * collvoid_local_planner: contains the **collvoid_scoring_function** determining the collvoid_costs
+  * collvoid_msgs: contains special message formats, e.g. PoseTwistWithCovariance for inter-robot data exchange
+  * collvoid_srvs: declares special services called getMe, getNeighbors (and getObstacles) to get the position, speed etc. of the robot itself and all neighbors
+  * collvoid_turtlebot: contains all script, param, and launch files 
   
   ### Parameters
   All parameters used can be found in `collvoid-melodic/collvoid_turtlebot/params/`.
@@ -159,9 +164,6 @@ Lastly, the evaluation results of the benchmark executed with Collvoid are liste
   * controlled -- boolean me_publisher is controlled by position_share_controller node, else not
   * eps -- float: localization error (epsilon)
   * publish_me_frequency -- float: how often the information about each robot is published
-
-
-  ??? what about the collvoid-config (dynamic reconfigure) 
 
 
   ### Nodes and Topics (rqt)
