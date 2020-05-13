@@ -133,33 +133,32 @@ Wherever possible, remarks were made.
   ### Packages
   ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
 
-  * collvoid_amcl: is the original amcl package modified such that weighted particle clouds are published (for the purpose of calculating the robots' footprint)
-  * collvoid_benchmark: contains the **goal_controller** linking the benchmark with the collvoid program
-  * collvoid_controller: contains the **position_share_controller** publishing to the stationary_robots topic and clearing_scan topic  
-  * collvoid_dwa_local_planner: is the original dwa planner package modified such that collvoid costs are considered, too (see collvoid_scoring_function)
-  * collvoid_local_planner: contains the **collvoid_scoring_function** determining the collvoid_costs
-  * collvoid_msgs: contains special message formats, e.g. PoseTwistWithCovariance for inter-robot data exchange
-  * collvoid_srvs: declares special services called getMe, getNeighbors (and getObstacles) to get the position, speed etc. of the robot itself and all neighbors
-  * collvoid_turtlebot: contains all script, param, and launch files 
+  * **collvoid_amcl**: is the original amcl package modified such that weighted particle clouds are published (for the purpose of calculating the robots' footprint)
+  * **collvoid_benchmark**: contains the *goal_controller* linking the benchmark with the collvoid program
+  * *collvoid_controller*: contains the *position_share_controller* publishing to the stationary_robots topic and clearing_scan topic  
+  * **collvoid_dwa_local_planner**: is the original dwa planner package modified such that collvoid costs are considered, too (see collvoid_scoring_function)
+  * **collvoid_local_planner**: contains the algorithms for VO calculation and the *collvoid_scoring_function* determining the collvoid_costs
+  * **collvoid_msgs**: contains special message formats, e.g. PoseTwistWithCovariance for inter-robot data exchange
+  * **collvoid_srvs**: declares special services called getMe, getNeighbors (and getObstacles) to get the position, speed etc. of the robot itself and all neighbors
+  * **collvoid_turtlebot**: contains all script, param, and launch files 
   
   ### Parameters
   All parameters used can be found in `collvoid-melodic/collvoid_turtlebot/params/`.
   
-  The move_base parameters are based on the ones provided in the [turtlebot3_navigation package](https://github.com/ROBOTIS-GIT/turtlebot3/tree/master/turtlebot3_navigation/param), some values are modified, though.
+  The **move_base parameters** are based on the ones provided in the [turtlebot3_navigation package](https://github.com/ROBOTIS-GIT/turtlebot3/tree/master/turtlebot3_navigation/param), some values are modified, though.
   For costmap parameters of each layer please refer to the according links in [this](https://answers.ros.org/question/279148/costmap-parameters-navigation-stack/) forum entry. 
-  Some of the params local and global costmap have in common, others are defined separately.
-
+  Some of the params local and global costmap have in common, others are defined separately.\
   A special collvoid parameter used in DWA planner:
   * *collvoid_scale* -- float(0-24): The weight for the collvoid part of the cost function
   
-  For collvoid_scoring_function and me_publisher have the following params in common: 
+  For **collvoid_scoring_function** and **me_publisher** have the following params in common: 
   * *global_frame_id* -- string (tf frame): name of tf frame that is root
   * *max_dist_vo* -- float: scaling collvoid_scoring_function
   * *trunc_time* -- float (0-100): how much the HRVO gets truncated
   * *use_truncation* -- boolean: truncate HRVO, else not
   * *use_polygon_footprint* -- boolean: use footprint, else radius
 
-  For the me_publisher further params are set:
+  For the **me_publisher** further params are set:
   * holo_robot -- boolean: robot is holonomic, else is non-holonomic
   * controlled -- boolean me_publisher is controlled by position_share_controller node, else not
   * eps -- float: localization error (epsilon)
@@ -168,6 +167,7 @@ Wherever possible, remarks were made.
 
   ### Nodes and Topics (rqt)
   ...
+  [[/collvoid-res/rosgraph.png]]
 
   ### Introspection (RViz)
 
