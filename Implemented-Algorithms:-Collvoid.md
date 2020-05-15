@@ -14,8 +14,11 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [Changes to the Original](#changes-to-the-original)
   - [Packages](#packages)
   - [Parameters](#parameters)
-  - [Nodes and Topics (rqt)](#nodes-and-topics-rqt)
-  - [Introspection (RViz)](#introspection-rviz)
+  - [Nodes and ...](#nodes-and)
+    - [... Namespaces](#namespaces)
+    - [... Transformations](#transformations)
+    - [... Topics](#topics)
+  - [Introspection into move_base](#introspection-into-movebase)
 - [Benchmark Results](#benchmark-results)
   - [Settings](#settings)
   - [TB3 World](#tb3-world)
@@ -129,6 +132,8 @@ Wherever possible, remarks were made.
   Anyways, this is not the case in this project: The laser scanner of the turtlebot3s are insignificantly smaller thant the robots footprint, so that, with the inflation layer, the robot is well represented in the map.
   The determined footprint is still used for calculating the velocity obstacles.)*
 
+  In the original code, there were two planner plugins implemented. The one augmenting the DWALocalPlanner and one self-written planner called CollvoidLocalPlanner. 
+  The main difference is: The DWA planner samples *several* velocities and scores them afterwards based on predefined criteria, while the CollvoidLocalPlanner directly calculates *one* velocity only (based on the spatial information of the neighbors).
 
   ### Packages
   ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
@@ -165,11 +170,45 @@ Wherever possible, remarks were made.
   * publish_me_frequency -- float: how often the information about each robot is published
 
 
-  ### Nodes and Topics (rqt)
-  ...
-  [[/collvoid-res/rosgraph.png]]
+  ### Nodes and ...
+  #### ... Namespaces
+  For a multi-robot scenarios, it is necessary to have common and individual nodes, topics and tf-frames. 
+  To create individual nodes, namespaces are used. 
+  Here, *one namespace* belongs to *one robot* using the naming convention of "tb3_x/..." where x = 0,1,2,... .
 
-  ### Introspection (RViz)
+  #### ... Transformations
+  - *initial_pose_publisher*: publishes tf-frames and transformation belonging to one robot ("tb3_x/base_footprint" etc.)
+  - *gazebo*: publishes transformation between robot's footprint ("tb3_x/base_footprint") and the odometry frame ("tb3_x/odom") 
+  - *amcl*: publishes transformation between common frame "map" (without namespace) and "tb3_x/odom"
+
+  --> [tf-tree for 4 robots](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/frames.png)
+
+  #### ... Topics
+  Common nodes:
+  - **map_server**: publishes the map of the world, the robots are moving in 
+  - when running the benchmark, **goal_controller**: transforms received waypoints (message type: Point) into goals (message type: PoseStamped) and sends them to the move_base (via service API), initializes end_procedure \
+  *(corresponds to the movement_controller in the benchmark when enabling the default_movement)*
+  
+  Every robot has the same nodes and topics:
+  - **amcl**: for localizing the robot within the map based on odometry data (which is published by gazebo)
+  - **me_publisher**: publishes footprint, position and velocity information to common topic "/position_share", and provides service "getMe"
+  - **position_share_controller**: subscribes to "/position_share" and provides service "getNeighbors"
+  - **move_base**: calculates and publishes the resulting velocity (translation, rotation) to topic "/tb3_x/cmd_vel" (which is subscribed by gazebo), *further details below*
+
+  --> [nodegraph for 4 robots](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/rosgraph.png)
+
+
+  ### Introspection into move_base 
+  The DWA planner samples trajectories. 
+  Those trajectories are scored based on a set of weighted cost functions each focussing on a certain criteria (e.g. if the trajectory leads into obstacles).
+  In case the results are not negative, they are summed up and the trajectory with the best score (lowest cost) is chosen for the local plan. Else, the trajectory is discarded.
+  
+  In order to combine the DWA local planner with the collvoid approach, an additional cost function was introduced (collvoid_scoring_function) implementing the VO calculation and selection of velocity.
+  Each cost function has a prepare and a scoring part. In the preparation of collvoid_scoring_function the VOs are calculated based on the retrieved information on all neighbors. 
+  In the scoring part, the trajectory is simplified down to one velocity vector that, at last, is checked to see if it lies in a VO.
+  The resulting collvoid_costs are weighted, i.e. multiplied by the collvoid_scale, and added up together with the remaining costs to the total sum of this trajectory.
+
+  Unanswered question: How is the optimal velocity considered in the dwa approach???
 
   [[/collvoid_res/Screenshot from 2020-04-18 22-41-23.png]]
 
