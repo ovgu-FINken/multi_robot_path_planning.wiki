@@ -11,6 +11,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [References](#references)
 - [Implementation](#implementation)
   - [Integration with ROS nav stack](#integration-with-ros-nav-stack)
+  - [Changes to the Original](#changes-to-the-original)
   - [Packages](#packages)
   - [Nodes and ...](#nodes-and-)
     - [... Namespaces](#-namespaces)
@@ -105,25 +106,50 @@ Wherever possible, remarks were made.
   ### Integration with ROS [nav stack](https://wiki.ros.org/navigation)
   Since the Collvoid algorithm is designed to avoid collisions with other robots, its major issue is the lack of handling static and temporary obstacles of the environment.
   That is why, it is integrated into the ROS [move_base](https://wiki.ros.org/move_base).
+  In the original code, there were **two local planner plugins** implemented:
+  * *local planner 1*: `DWALocalPlanner` = [Original DWA](https://wiki.ros.org/dwa_local_planner) augmented with collvoid scoring function ,
+  * *local planner 2*: `CollvoidLocalPlanner` = self coded VO planner augmented with useful scoring functions
 
-  TODO 
-  In the original code, there were two planner plugins implemented. The one augmenting the DWALocalPlanner and one self-written planner called CollvoidLocalPlanner. 
-  The main difference is: The DWA planner samples *several* velocities and scores them afterwards based on predefined criteria, while the CollvoidLocalPlanner directly calculates *one* velocity only (based on the spatial information of the neighbors).
-  * *local planner 1*: [collvoid adapted DWA planner] () - [Original DWA](https://wiki.ros.org/dwa_local_planner) augmented with collvoid scoring function ,
-  * *local planner 2*: [Collvoid local planner] - self coded VO planner augmented with scoring function also used in the DWA planner (especially obstacle costs)
+  The main difference is: \
+  The **DWALocalPlanner** samples *several* velocities and scores them afterwards based on predefined criteria (including collvoid costs evaluating in terms of VOs), 
+  while the **CollvoidLocalPlanner** calculates *one* optimal velocity (based on the spatial information of the neighbors).
+  However, in order to consider also static obstacles, samples are created close to the optimal velocity and subsequently, scored similarly to the DWALocalPlanner.
 
-  Apart from the local planner both implementations share the same components:
-  * *global planner*: [Navfn](https://wiki.ros.org/navfn).
 
+  Apart from the local planner both implementations share the same components:\
+  As global planner [Navfn](https://wiki.ros.org/navfn) is chosen.
+  Localization is done via [AMCL](https://wiki.ros.org/amcl).
   By integrating it into the nav stack, the map representation is already incorporated ([costmap_2d](https://wiki.ros.org/costmap_2d)). 
   An image of the world serves as the basis of the static layer, whereas the obstacle layer is created by using laser scanner information.
   This includes static as well as dynamic obstacles.
 
-  Localization is done via [AMCL](https://wiki.ros.org/amcl).
-
   Select one of the planners for further details on the implementation (params and insights into the move_base):
   * [DWALocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-DWALocalPlanner)
   * [CollvoidLocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-CollvoidLocalPlanner)
+
+  ### Changes to the Original
+  The original ROS package [multi_robot_collision_avoidance](http://wiki.ros.org/multi_robot_collision_avoidance) is implemented with the ROS distribution *Indigo*, mainly written in C++.
+  In order to use it for this project, the code was **migrated to the ROS distribution *Melodic***. 
+  Mainly, this included replacing deprecated methods, packages and libraries (e.g. tf to tf2, amcl and dwa code of melodic distro) as well as adjusting build files.\
+  At this point, already some of the original **components were discarded** because they were not necessary for the project's purpose (e.g. experiments), 
+  or their features were already covered in another package (e.g. Gazebo simulation instead of Stage, recovery behavior).
+  After the code has been successfully compiled, a bunch of adaptions were necessary to run the code eventually (e.g. launch and shell scripts, topic names, parameters, tf-tree).
+  
+  ***Useful hint**: If `catkin build` doesn't work, use `catkin_make_isolated` instead. When the code successfully compiles that way, delete the "devel" folder and compile again with `catkin build`.*
+  
+  Moreover, the original **map layers were modified** such that a static layer is created, and laser scanner data is used to add obstacle information in the map. 
+  Additionally, a map layer called "stationary_robots" was inserted. In the CollvoidLocalPlanner, this layer is used like in the original code.
+  In the DWALocalPlanner, on the other hand, the "stationary_robots" layer was removed (commented out). 
+  If you wish to use it anyways, please remove the comment signs in `costmap_common_params.yaml` and add the layer to the recovery behaviors in `move_base_params.yaml`. 
+  
+  *(More on stationary robots layer: The purpose is to overcome the detection problem in a multi-robot scenario where all robots have the same hight (homogeneous). 
+  Basically, they can only detect the others laser scanner which is significantly smaller than the robot in most cases. 
+  That's why, each robot's footprint (determined based on the AMCL point cloud) is written into in the costmap as an obstacle. 
+  Assuming such a scenario where robots cannot detect each other, and using VOs for collision avoidance, especially marking robots that are standing still (stationary) is important.
+  They don't create a VO which would eventually lead to a collision without the extra map layer.
+  Anyways, this is not the case in this project: The laser scanner of the turtlebot3s are insignificantly smaller thant the robots footprint, so that, with the inflation layer, the robot is well represented in the map.
+  The determined footprint is still used for calculating the velocity obstacles. 
+  The reason, why it is used in the CollvoidLocalPlanner is simply, that it doesn't seem to work without it. This lack of clarity should be addressed in future work.)*
 
 
   ### Packages
