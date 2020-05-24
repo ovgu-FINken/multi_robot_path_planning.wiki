@@ -11,6 +11,11 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   - [References](#references)
 - [Implementation](#implementation)
   - [Integration with ROS nav stack](#integration-with-ros-nav-stack)
+  - [Packages](#packages)
+  - [Nodes and ...](#nodes-and-)
+    - [... Namespaces](#-namespaces)
+    - [... Transformations](#-transformations)
+    - [... Topics](#-topics)
 - [Benchmark Results](#benchmark-results)
   - [Benchmark Settings](#benchmark-settings)
   - [DWA Local Planner](#dwa-local-planner)
@@ -100,7 +105,10 @@ Wherever possible, remarks were made.
   ### Integration with ROS [nav stack](https://wiki.ros.org/navigation)
   Since the Collvoid algorithm is designed to avoid collisions with other robots, its major issue is the lack of handling static and temporary obstacles of the environment.
   That is why, it is integrated into the ROS [move_base](https://wiki.ros.org/move_base).
-  There were two different local planners implemented:
+
+  TODO 
+  In the original code, there were two planner plugins implemented. The one augmenting the DWALocalPlanner and one self-written planner called CollvoidLocalPlanner. 
+  The main difference is: The DWA planner samples *several* velocities and scores them afterwards based on predefined criteria, while the CollvoidLocalPlanner directly calculates *one* velocity only (based on the spatial information of the neighbors).
   * *local planner 1*: [collvoid adapted DWA planner] () - [Original DWA](https://wiki.ros.org/dwa_local_planner) augmented with collvoid scoring function ,
   * *local planner 2*: [Collvoid local planner] - self coded VO planner augmented with scoring function also used in the DWA planner (especially obstacle costs)
 
@@ -113,9 +121,50 @@ Wherever possible, remarks were made.
 
   Localization is done via [AMCL](https://wiki.ros.org/amcl).
 
-  Select one of the planners for further details on the implementation:
+  Select one of the planners for further details on the implementation (params and insights into the move_base):
   * [DWALocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-DWALocalPlanner)
   * [CollvoidLocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-CollvoidLocalPlanner)
+
+
+  ### Packages
+  ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
+
+  * **collvoid_amcl**: is the original amcl package modified such that weighted particle clouds are published (for the purpose of calculating the robots' footprint)
+  * **collvoid_benchmark**: contains the *goal_controller* linking the benchmark with the collvoid program
+  * **collvoid_controller**: contains the *position_share_controller* publishing to the stationary_robots topic and clearing_scan topic  
+  * **collvoid_msgs**: contains special message formats, e.g. PoseTwistWithCovariance for inter-robot data exchange
+  * **collvoid_srvs**: declares special services called getMe, getNeighbors (and getObstacles) to get the position, speed etc. of the robot itself and all neighbors
+  * **collvoid_turtlebot**: contains all script, param, and launch files 
+  
+  * **collvoid_local_planner** in CollvoidLocalPlanner: contains the algorithms for VO calculation and further scoring_functions adding costs to the trajectory
+  * **collvoid_local_planner** in DWALocalPlanner: contains the algorithms for VO calculation and the *collvoid_scoring_function* determining the collvoid_costs
+
+  ### Nodes and ...
+  #### ... Namespaces
+  For a multi-robot scenarios, it is necessary to have common and individual nodes, topics and tf-frames. 
+  To create individual nodes, namespaces are used. 
+  Here, *one namespace* belongs to *one robot* using the naming convention of "tb3_x/..." where x = 0,1,2,... .
+
+  #### ... Transformations
+  - *initial_pose_publisher*: publishes tf-frames and transformation belonging to one robot ("tb3_x/base_footprint" etc.)
+  - *gazebo*: publishes transformation between robot's footprint ("tb3_x/base_footprint") and the odometry frame ("tb3_x/odom") 
+  - *amcl*: publishes transformation between common frame "map" (without namespace) and "tb3_x/odom"
+
+  --> [tf-tree for 4 robots](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/frames.png)
+
+  #### ... Topics
+  Common nodes:
+  - **map_server**: publishes the map of the world, the robots are moving in 
+  - when running the benchmark, **goal_controller**: transforms received waypoints (message type: Point) into goals (message type: PoseStamped) and sends them to the move_base (via service API), initializes end_procedure \
+  *(corresponds to the movement_controller in the benchmark when enabling the default_movement)*
+  
+  Every robot has the same nodes and topics:
+  - **amcl**: for localizing the robot within the map based on odometry data (which is published by gazebo)
+  - **me_publisher**: publishes footprint, position and velocity information to common topic "/position_share", and provides service "getMe"
+  - **position_share_controller**: subscribes to "/position_share", provides service "getNeighbors", and publishes to topic "/stationary_robots"
+  - **move_base**: calculates and publishes the resulting velocity (translation, rotation) to topic "/tb3_x/cmd_vel" (which is subscribed by gazebo), *further details below*
+
+  --> [nodegraph for 4 robots](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/rosgraph.png)
 
 
 ## Benchmark Results
@@ -140,38 +189,32 @@ Wherever possible, remarks were made.
   ### DWA Local Planner
   #### Params
   * Most important parameter for the benchmark is the maximum velocity = 0.22
-  *  For complete parameter set see planner's [param files]((https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/params_dwa_planner/)
+  *  For complete parameter set see dwa planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_dwa_planner)
 
 
   ### TB3 World
+  * Complete log data can be found [here](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/dd8da5720e6ec36f51005fcbb4bc7bd723a08f5f/benchmark/log)
 
   [[/collvoid_res/diagram1_dwa planner.png]]
 
   [[/collvoid_res/diagram2_dwa planner.png]]
 
-  https://github.com/ovgu-FINken/multi_robot_path_planning/tree/dd8da5720e6ec36f51005fcbb4bc7bd723a08f5f/benchmark/log
-  
-  
-
-
   ### 2-Room World
-  to be added...
+  TODO to be added...
 
 
   ### Collvoid Local Planner
   #### Params
   * Most important parameter for the benchmark is the maximum velocity = 0.22
-  * For complete parameter set see planner's [param files]((https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/params_dwa_planner/)
+  * For complete parameter set see collvoid planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_collvoid_planner)
 
 
   ### TB3 World
-  
+  * For complete log data please refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/82c0136821250e1d89e689461e17fdb8efa7387c/benchmark/log)
+
   [[/collvoid_res/diagram1_collvoid planner.png]]
 
   [[/collvoid_res/diagram2_collvoid planner.png]]
 
-  Complete log data can be found [here](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/82c0136821250e1d89e689461e17fdb8efa7387c/benchmark/log)
-
-  
   ### 2-Room World
-  to be added...
+  TODO to be added...
