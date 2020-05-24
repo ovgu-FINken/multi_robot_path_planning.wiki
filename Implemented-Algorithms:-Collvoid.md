@@ -2,7 +2,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
 - [Introduction](#introduction)
-- [Disclaimer!](#disclaimer)
+- [Verification](#verification)
 - [Theoretical Background](#theoretical-background)
   - [Velocity Obstacles](#velocity-obstacles)
   - [Collvoid](#collvoid)
@@ -36,10 +36,10 @@ The core of Collvoid is the utilization of so called velocity obstacles.
 That is why the following sections will first give a short overview of theoretical-background, while the remainder is explaining the actual code.
 Lastly, the evaluation results of the benchmark executed with Collvoid are listed.
 
-## Disclaimer!
+## Verification
 Due to the scope and complexity of the original ROS package its exact functioning could not be retraced entirely.
 That's why, the implemented program is **not entirely verified**. 
-This means, the actual functionality of the code can differ from the theory aimed to achieve.
+This means, the actual functionality of the code can differ from the theory aimed to achieve (described below).
 Wherever possible, remarks were made.
 
 ## Theoretical Background
@@ -139,25 +139,39 @@ Wherever possible, remarks were made.
 
   ### DWA Local Planner
   #### Params
-  * see [param files]((https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/params_dwa_planner/)
+  * Most important parameter for the benchmark is the maximum velocity = 0.22
+  *  For complete parameter set see planner's [param files]((https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/params_dwa_planner/)
+
 
   ### TB3 World
-  ...
 
+  [[/collvoid_res/diagram1_dwa planner.png]]
+
+  [[/collvoid_res/diagram2_dwa planner.png]]
+
+  https://github.com/ovgu-FINken/multi_robot_path_planning/tree/dd8da5720e6ec36f51005fcbb4bc7bd723a08f5f/benchmark/log
+  
   
 
+
   ### 2-Room World
-  ...
+  to be added...
+
 
   ### Collvoid Local Planner
   #### Params
-  * see [param files]((https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/params_dwa_planner/)
-
+  * Most important parameter for the benchmark is the maximum velocity = 0.22
+  * For complete parameter set see planner's [param files]((https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/params_dwa_planner/)
 
 
   ### TB3 World
-  ...
+  
+  [[/collvoid_res/diagram1_collvoid planner.png]]
+
+  [[/collvoid_res/diagram2_collvoid planner.png]]
+
+  Complete log data can be found [here](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/82c0136821250e1d89e689461e17fdb8efa7387c/benchmark/log)
 
   
-
   ### 2-Room World
+  to be added...
