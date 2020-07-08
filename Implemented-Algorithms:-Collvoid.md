@@ -2,7 +2,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
 - [Introduction](#introduction)
-- [Verification](#verification)
+- [Validation](#validation)
 - [Theoretical Background](#theoretical-background)
   - [Velocity Obstacles](#velocity-obstacles)
   - [Collvoid](#collvoid)
@@ -42,9 +42,9 @@ The core of Collvoid is the utilization of so called velocity obstacles.
 That is why the following sections will first give a short overview of theoretical-background, while the remainder is explaining the actual code.
 Lastly, the evaluation results of the benchmark executed with Collvoid are listed.
 
-## Verification
+## Validation
 Due to the scope and complexity of the original ROS package its exact functioning could not be retraced entirely.
-That's why, the implemented program is **not entirely verified**. 
+That's why, the implemented program is **not completely validated**.
 This means, the actual functionality of the code can differ from the theory aimed to achieve (described below).
 Wherever possible, remarks were made.
 
