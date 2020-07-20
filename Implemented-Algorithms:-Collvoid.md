@@ -18,15 +18,21 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
     - [... Transformations](#-transformations)
     - [... Topics](#-topics)
 - [Benchmark Results](#benchmark-results)
-  - [Benchmark Settings](#benchmark-settings)
-  - [DWA Local Planner](#dwa-local-planner)
+  - [Overview](#overview)
+  - [Details](#details)
     - [Params](#params)
   - [TB3 World](#tb3-world)
-  - [2-Room World](#2-room-world)
-  - [Collvoid Local Planner](#collvoid-local-planner)
-    - [Params](#params-1)
-  - [TB3 World](#tb3-world-1)
-  - [2-Room World](#2-room-world-1)
+    - [Benchmark Settings](#benchmark-settings)
+    - [DWA Local Planner](#dwa-local-planner)
+    - [Collvoid Local Planner](#collvoid-local-planner)
+  - [2-Room World: 4 robots](#2-room-world-4-robots)
+    - [Benchmark Settings](#benchmark-settings-1)
+    - [DWA Local Planner](#dwa-local-planner-1)
+    - [Collvoid Local Planner](#collvoid-local-planner-1)
+  - [2-Room World: 8 robots](#2-room-world-8-robots)
+    - [Benchmark Settings](#benchmark-settings-2)
+    - [DWA Local Planner](#dwa-local-planner-2)
+    - [Collvoid Local Planner](#collvoid-local-planner-2)
 <!-- TOC END -->
 
 
@@ -49,6 +55,10 @@ This means, the actual functionality of the code can differ from the theory aime
 Wherever possible, remarks were made.
 
 ## Theoretical Background
+
+  <details>
+  <summary> Velocity Obstacles </summary>
+
   ### Velocity Obstacles
   A velocity obstacle (VO) [`6`] is the set of all velocities of one robot that will result in a collision with a second robot (assuming that the other robot maintains its current velocity). 
   **Velocities outside the VO are collision-free.**
@@ -65,6 +75,10 @@ Wherever possible, remarks were made.
   Its objective is to find the collision-free velocity that is closest to preferred, i.e. current, velocity.  
   Based on that, the *Non-holonomic*  optimal  reciprocal collision avoidance (**NH-ORCA**, [`3`]) allows adding kinematic and dynamic constraints.
   This is necessary because "differential drive robots with only two motorized wheels are much more common [...] and can  only  accelerate and decelerate within certain dynamic constraints." [`1`]
+  </details>
+
+  <details>
+  <summary> Collvoid Naming and Approach </summary>
 
   ### Collvoid 
   #### Naming
@@ -92,7 +106,10 @@ Wherever possible, remarks were made.
   Here, the velocity chosen is either "on the intersection of two line segments of any two velocity obstacle, 
   or the projection of the preferred velocity onto the closest leg of each velocity obstacle. 
   [`1`]
+  </details>
 
+  <details>
+  <summary> References </summary>
   ### References
 * [`1`] [Collision Avoidance under Bounded Localization Uncertainty](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf)
 * [`2`] [Reciprocal n-body Collision Avoidance](http://gamma.cs.unc.edu/ORCA/publications/ORCA.pdf)
@@ -101,8 +118,13 @@ Wherever possible, remarks were made.
 * [`5`] [Reciprocal  velocity obstacles  for  real-time  multi-agent navigation](http://gamma.cs.unc.edu/RVO/icra2008.pdf)
 * [`6`] [Motion  Planning in  Dynamic  Environments using Velocity Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
 * [`7`] [Clearpath: Highly Parallel Collision Avoidance for Multi-Agent Simulation](http://gamma.cs.unc.edu/CA/ClearPath.pdf)
+   </details>
 
 ## Implementation
+
+  <details>
+  <summary> Integration with ROS </summary>
+
   ### Integration with ROS [nav stack](https://wiki.ros.org/navigation)
   Since the Collvoid algorithm is designed to avoid collisions with other robots, its major issue is the lack of handling static and temporary obstacles of the environment.
   That is why, it is integrated into the ROS [move_base](https://wiki.ros.org/move_base).
@@ -126,6 +148,10 @@ Wherever possible, remarks were made.
   Select one of the planners for further details on the implementation (params and insights into the move_base):
   * [DWALocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-DWALocalPlanner)
   * [CollvoidLocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-CollvoidLocalPlanner)
+  </details>
+
+  <details>
+  <summary> Changes to the Original </summary>
 
   ### Changes to the Original
   The original ROS package [multi_robot_collision_avoidance](http://wiki.ros.org/multi_robot_collision_avoidance) is implemented with the ROS distribution *Indigo*, mainly written in C++.
@@ -150,7 +176,10 @@ Wherever possible, remarks were made.
   Anyways, this is not the case in this project: The laser scanner of the turtlebot3s are insignificantly smaller thant the robots footprint, so that, with the inflation layer, the robot is well represented in the map.
   The determined footprint is still used for calculating the velocity obstacles. 
   The reason, why it is used in the CollvoidLocalPlanner is simply, that it doesn't seem to work without it. This lack of clarity should be addressed in future work.)*
+  </details>
 
+  <details>
+  <summary> Packages </summary>
 
   ### Packages
   ***Note**: As mentioned before, the original ROS package was used for different publications in research which is why the code includes different algorithms and further experimental parts (e.g. for human tracking). Thus, there is still some legacy code left that could not be cleaned entirely. The following sections help understanding what is important for this very project.*
@@ -164,6 +193,10 @@ Wherever possible, remarks were made.
   
   * **collvoid_local_planner** in CollvoidLocalPlanner: contains the algorithms for VO calculation and further scoring_functions adding costs to the trajectory
   * **collvoid_local_planner** in DWALocalPlanner: contains the algorithms for VO calculation and the *collvoid_scoring_function* determining the collvoid_costs
+  </details>
+
+  <details>
+  <summary> Nodes, Namespaces, Transformations, Topics </summary>
 
   ### Nodes and ...
   #### ... Namespaces
@@ -192,8 +225,25 @@ Wherever possible, remarks were made.
 
   --> [nodegraph for 4 robots](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/rosgraph.png)
 
+   </details>
 
 ## Benchmark Results
+  ### Overview
+
+  ### Details
+  <details>
+  <summary> Params </summary>
+
+  #### Params
+  * Most important parameter for the benchmark is the maximum velocity = 0.22
+  * For complete parameter set see dwa planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_dwa_planner)
+  * For complete parameter set see collvoid planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_collvoid_planner)
+  
+  </details>
+
+  <details>
+  <summary> TB3 World </summary>
+
   ### TB3 World
   #### Benchmark Settings
   `({
@@ -213,26 +263,87 @@ Wherever possible, remarks were made.
   "include_start_time": false
   })`
 
-  #### Params
-  * Most important parameter for the benchmark is the maximum velocity = 0.22
-  *  For complete parameter set see dwa planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_dwa_planner)
-  * For complete parameter set see collvoid planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_collvoid_planner)
-
   #### DWA Local Planner
   * Complete log data can be found [here](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/dd8da5720e6ec36f51005fcbb4bc7bd723a08f5f/benchmark/log)
 
-  [[/collvoid_res/diagram1_dwa planner.png]]
-
-  [[/collvoid_res/diagram2_dwa planner.png]]
-
+  [[/collvoid_res/tb3_dwa_4.png]]
 
 
   #### Collvoid Local Planner
   * For complete log data please refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/82c0136821250e1d89e689461e17fdb8efa7387c/benchmark/log)
 
-  [[/collvoid_res/diagram1_collvoid planner.png]]
+  [[/collvoid_res/tb3_collvoid_4]]
 
-  [[/collvoid_res/diagram2_collvoid planner.png]]
+  </details>
 
-  ### 2-Room World
-  TODO to be added...
+  <details>
+  <summary> Two-Rooms World (4 robots) </summary>
+
+  ### 2-Room World: 4 robots
+  #### Benchmark Settings
+  `({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 4,
+  "formation": "two_rooms",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "tworooms.world",
+  "wp_threshold": 0.2,
+  "wp_map": "two_rooms",
+  "rounds": 1,
+  "end_procedure": "despawn",
+  "include_start_time": false
+  })`
+
+
+  #### DWA Local Planner
+  * Complete log data can be found [here]()
+
+  [[/collvoid_res/tworooms_dwa_4.png]]
+
+
+  #### Collvoid Local Planner
+  * For complete log data please refer to the respective [csv and excel files]()
+  * 
+  [[/collvoid_res/tworooms_collvoid_4.png]]
+
+
+  </details>
+
+  <details>
+  <summary> Two-Rooms World (8 robots) </summary>
+
+  ### 2-Room World: 8 robots
+  #### Benchmark Settings
+  `({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 8,
+  "formation": "two_rooms",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "tworooms.world",
+  "wp_threshold": 0.2,
+  "wp_map": "two_rooms",
+  "rounds": 1,
+  "end_procedure": "despawn",
+  "include_start_time": false
+  })`
+
+
+  #### DWA Local Planner
+  * Complete log data can be found [here]()
+
+  [[/collvoid_res/tworooms_dwa_8.png]]
+
+
+  #### Collvoid Local Planner
+  * For complete log data please refer to the respective [csv and excel files]()
+ 
+  
+  </details>
