@@ -201,6 +201,8 @@ Wherever possible, remarks were made.
    </details>
 
 ## Benchmark Results
+All experiments were run 11 times (except for the scenario with 8 robots which was run only once due to the overall duration).
+
   ### Overview
   
   The dwa local planner seems to beat the collvoid local planner ... <br>
