@@ -281,14 +281,12 @@ Wherever possible, remarks were made.
 
 
   #### DWA Local Planner
-  * Complete log data can be found [here]()
 
   [[/collvoid_res/tworooms_dwa_4.png]]
 
 
   #### Collvoid Local Planner
-  * For complete log data please refer to the respective [csv and excel files]()
-  * 
+
   [[/collvoid_res/tworooms_collvoid_4.png]]
 
 
@@ -317,14 +315,8 @@ Wherever possible, remarks were made.
   })`
 
 
-  #### DWA Local Planner
-  * Complete log data can be found [here]()
+  #### DWA Local Planner vs. Collvoid Local Planner
 
   [[/collvoid_res/tworooms_dwa_8.png]]
 
-
-  #### Collvoid Local Planner
-  * For complete log data please refer to the respective [csv and excel files]()
- 
-  
   </details>
