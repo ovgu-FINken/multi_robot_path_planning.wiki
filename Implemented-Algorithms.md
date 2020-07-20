@@ -1,5 +1,7 @@
 Here you can find information on the algorithms implemented and evaluated.
 
+### Overview of Algorithms
+
 Select for further details:
 
 | Name                                                                                                           | topology      | move_base | global planner   | local planner & collision avoidance                                                                                                                                                                                              |
@@ -9,8 +11,9 @@ Select for further details:
 | [??]()                                                                                                         | decentralised | no        | ?                | reactive with VOs ...?                                                                                                                                                                                                           |
 
 
-**Overview of Results** 
+### Overview of Results
 The value provided here is the *average total waypoint time of one robot* (in minutes).
+Select for further details:
 
 | Name                                                                                                                             | Evaluation                                                                                                                                                                                                                          | TB3 World (5 robots)                | 2-Rooms World (4 robots)         |
 | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ----------------------------------- |
