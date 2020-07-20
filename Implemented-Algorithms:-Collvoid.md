@@ -1,6 +1,6 @@
 Welcome to multi-robot path planning and collision avoidance with the Collvoid algorithm!
 
-<!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
+<!-- TOC START min:1 max:1 link:true asterisk:false update:true -->
 - [Introduction](#introduction)
 - [Validation](#validation)
 - [Theoretical Background](#theoretical-background)
@@ -234,7 +234,7 @@ Wherever possible, remarks were made.
   [[/collvoid_res/comparison4.png]]
 
   ... but the dwa local planner is worse with increased number of robots. More experiments are necessary (more robots, other worlds).
-  [[/collvoid_res/comparison4-8.png]]
+  ![](/collvoid_res/comparison4-8.png =300x)
 
   ### Details
   * For complete log data and data processing, please, refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/benchmark/collvoid-melodic/res)
