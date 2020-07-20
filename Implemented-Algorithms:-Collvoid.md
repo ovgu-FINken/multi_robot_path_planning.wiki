@@ -96,7 +96,7 @@ Wherever possible, remarks were made.
 ## Implementation
 
   <details>
-  <summary> Integration with ROS </summary>
+  <summary> Integration with ROS nav_stack </summary>
 
   ### Integration with ROS [nav stack](https://wiki.ros.org/navigation)
   Since the Collvoid algorithm is designed to avoid collisions with other robots, its major issue is the lack of handling static and temporary obstacles of the environment.
