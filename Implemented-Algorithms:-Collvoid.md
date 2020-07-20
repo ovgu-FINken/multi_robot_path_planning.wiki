@@ -194,7 +194,8 @@ Wherever possible, remarks were made.
 
 
 ## Benchmark Results
-  ### Benchmark Settings
+  ### TB3 World
+  #### Benchmark Settings
   `({
   "model_name": "turtlebot3", 
   "model_type": "burger",
@@ -212,30 +213,21 @@ Wherever possible, remarks were made.
   "include_start_time": false
   })`
 
-  ### DWA Local Planner
   #### Params
   * Most important parameter for the benchmark is the maximum velocity = 0.22
   *  For complete parameter set see dwa planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_dwa_planner)
+  * For complete parameter set see collvoid planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_collvoid_planner)
 
-
-  ### TB3 World
+  #### DWA Local Planner
   * Complete log data can be found [here](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/dd8da5720e6ec36f51005fcbb4bc7bd723a08f5f/benchmark/log)
 
   [[/collvoid_res/diagram1_dwa planner.png]]
 
   [[/collvoid_res/diagram2_dwa planner.png]]
 
-  ### 2-Room World
-  TODO to be added...
 
 
-  ### Collvoid Local Planner
-  #### Params
-  * Most important parameter for the benchmark is the maximum velocity = 0.22
-  * For complete parameter set see collvoid planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/5d04043c0ff0acdb5d3dede830a5292338483075/collvoid-melodic/collvoid_turtlebot/params_collvoid_planner)
-
-
-  ### TB3 World
+  #### Collvoid Local Planner
   * For complete log data please refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/82c0136821250e1d89e689461e17fdb8efa7387c/benchmark/log)
 
   [[/collvoid_res/diagram1_collvoid planner.png]]
