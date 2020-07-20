@@ -206,8 +206,11 @@ Wherever possible, remarks were made.
   The dwa local planner seems to beat the collvoid local planner ... <br>
   [[/collvoid_res/comparison4.png]]
 
-  ... but the dwa local planner is worse with increased number of robots. More experiments are necessary (more robots, other worlds).<br>
+  ... but the dwa local planner is worse with increased number of robots.<br>
   <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/comparison4-8.png" width="500"/>
+
+  However, more experiments are necessary (more robots, other worlds)!
+
 
   ### Details
   * For complete log data and data processing, please, refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/benchmark/collvoid-melodic/res)
