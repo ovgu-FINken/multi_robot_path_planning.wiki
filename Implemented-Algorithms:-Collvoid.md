@@ -245,7 +245,7 @@ Wherever possible, remarks were made.
   #### Collvoid Local Planner
   * For complete log data please refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/82c0136821250e1d89e689461e17fdb8efa7387c/benchmark/log)
 
-  [[/collvoid_res/tb3_collvoid_4]]
+  [[/collvoid_res/tb3_collvoid_4.png]]
 
   </details>
 
