@@ -41,6 +41,5 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   The resulting collvoid_costs are weighted, i.e. multiplied by the collvoid_scale, and added up together with the remaining costs to the total sum of this trajectory.
 
 
-  [[/collvoid_res/Screenshot from 2020-04-18 22-41-23.png]]
-
-  [[/collvoid_res/Screenshot from 2020-04-18 22-41-53.png]]
+  <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/Screenshot from 2020-04-18 22-41-23.png" width="500"/>
+  <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/Screenshot from 2020-04-18 22-41-53.png" width="500"/>
