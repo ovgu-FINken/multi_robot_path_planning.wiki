@@ -42,4 +42,19 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 
 
   ### Introspection into move_base 
-  TODO ...
+  while the CollvoidLocalPlanner calculates one optimal velocity (based on the spatial information of the neighbors). 
+  However, in order to consider also static obstacles, samples are created close to the optimal velocity and subsequently, scored similarly to the DWALocalPlanner
+
+  computeNewVelocity 
+  // collvoid::Vector2 pref_vel = collvoid::Vector2(goal_dir.x(), goal_dir.y());
+  // me_->computeNewVelocity(pref_vel, cmd_vel);
+
+  - reset all VOs
+  - computeObstacles
+  - determine closest agent/obstacle
+  - addNHConstraints
+  - add acceleration constraints
+  - use_dwa_score
+  - computeAgentVOs
+  - createClearpathSamples
+  - computeClearpathVelocity

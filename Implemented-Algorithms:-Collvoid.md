@@ -4,8 +4,34 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 - [Introduction](#introduction)
 - [Validation](#validation)
 - [Theoretical Background](#theoretical-background)
+  - [Velocity Obstacles](#velocity-obstacles)
+  - [Collvoid](#collvoid)
+    - [Naming](#naming)
+    - [Approach](#approach)
+  - [References](#references)
 - [Implementation](#implementation)
+  - [Integration with ROS nav stack](#integration-with-ros-nav-stack)
+  - [Changes to the Original](#changes-to-the-original)
+  - [Packages](#packages)
+  - [Nodes and ...](#nodes-and-)
+    - [... Namespaces](#-namespaces)
+    - [... Transformations](#-transformations)
+    - [... Topics](#-topics)
 - [Benchmark Results](#benchmark-results)
+  - [Overview](#overview)
+  - [Details](#details)
+    - [Params](#params)
+  - [TB3 World](#tb3-world)
+    - [Benchmark Settings](#benchmark-settings)
+    - [DWA Local Planner](#dwa-local-planner)
+    - [Collvoid Local Planner](#collvoid-local-planner)
+  - [2-Room World: 4 robots](#2-room-world-4-robots)
+    - [Benchmark Settings](#benchmark-settings-1)
+    - [DWA Local Planner](#dwa-local-planner-1)
+    - [Collvoid Local Planner](#collvoid-local-planner-1)
+  - [2-Room World: 8 robots](#2-room-world-8-robots)
+    - [Benchmark Settings](#benchmark-settings-2)
+    - [DWA Local Planner vs. Collvoid Local Planner](#dwa-local-planner-vs-collvoid-local-planner)
 <!-- TOC END -->
 
 
@@ -206,7 +232,7 @@ All experiments were run 11 times (except for the scenario with 8 robots which w
   ### Overview
   
   The dwa local planner seems to beat the collvoid local planner ... <br>
-  [[/collvoid_res/comparison4.png]]
+  [[/collvoid_res/comparison.png]]
 
   ... but the dwa local planner is worse with increased number of robots.<br>
   <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/collvoid_res/comparison4-8.png" width="500"/>
@@ -250,12 +276,12 @@ All experiments were run 11 times (except for the scenario with 8 robots which w
 
   #### DWA Local Planner
 
-  [[/collvoid_res/tb3_dwa_4.png]]
+  [[/collvoid_res/tb3_dwa_5.png]]
 
 
   #### Collvoid Local Planner
 
-  [[/collvoid_res/tb3_collvoid_4.png]]
+  [[/collvoid_res/tb3_collvoid_5.png]]
 
   </details>
 
