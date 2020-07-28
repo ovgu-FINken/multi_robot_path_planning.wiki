@@ -37,7 +37,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
   
   In order to combine the DWA local planner with the collvoid approach, an additional cost function was introduced (*collvoid_scoring_function*) implementing the VO calculation and selection of velocity.
   Each cost function has a prepare and a scoring part. In the preparation of collvoid_scoring_function the VOs are calculated based on the retrieved information on all neighbors. 
-  In the scoring part, the trajectory is simplified down to one velocity vector that, at last, is checked to see if it lies in a VO.
+  In the scoring part, the trajectory is simplified down to one velocity vector that, at last, is checked to see if it lies in a VO and how far it is placed from the preferred velocity.
   The resulting collvoid_costs are weighted, i.e. multiplied by the collvoid_scale, and added up together with the remaining costs to the total sum of this trajectory.
 
 
