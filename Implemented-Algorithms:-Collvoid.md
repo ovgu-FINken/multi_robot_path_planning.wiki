@@ -3,7 +3,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 <!-- TOC START min:1 max:1 link:true asterisk:false update:true -->
 - [Introduction](#introduction)
 - [Validation](#validation)
-- [Theoretical Background](#theoretical-background)
+- [Background](#background)
 - [Implementation](#implementation)
 - [Benchmark Results](#benchmark-results)
 <!-- TOC END -->
@@ -22,7 +22,7 @@ That's why, the implemented program is **not completely validated**.
 This means, the actual functionality of the code can differ from the theory aimed to achieve (described below).
 Wherever possible, remarks were made.
 
-## Theoretical Background
+## Background
 
   <details>
   <summary> Velocity Obstacles </summary>
