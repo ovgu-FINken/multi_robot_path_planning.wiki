@@ -54,7 +54,7 @@ Wherever possible, remarks were made.
 
   ### Collvoid 
   #### Naming
-  The ROS package implements the algorithms described in [this](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf) and [this](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf) paper referred to as COCALU (Convex outline collision avoidance under localization uncertainty) [[`1`] , i.e. COCALU with Monte Carlo sampling and COCALU with DWA [`8`].
+  The ROS package implements the algorithms described in [this](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf) and [this](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf) paper referred to as COCALU (Convex outline collision avoidance under localization uncertainty) [[`1`] , i.e. **COCALU with Monte Carlo sampling** and **COCALU with DWA** [`8`].
   This is because the code initially was the outcome of the Master thesis of Daniel Claes where the algorithm was called Collvoid (*coll*ision a*void*ance).
   With each paper published a new name was introduced in order to distinguish the algorithms (CALU, COCALU etc.).
   However in the code, the namespace "Collvoid" was maintained which is the reason for the same naming for this project.
@@ -89,9 +89,9 @@ Wherever possible, remarks were made.
 * [`5`] [Reciprocal  velocity obstacles  for  real-time  multi-agent navigation](http://gamma.cs.unc.edu/RVO/icra2008.pdf)
 * [`6`] [Motion  Planning in  Dynamic  Environments using Velocity Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
 * [`7`] [Clearpath: Highly Parallel Collision Avoidance for Multi-Agent Simulation](http://gamma.cs.unc.edu/CA/ClearPath.pdf)
-   </details>
 * [`8`] [Multi robot collision avoidance in a shared workspace](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf)
 
+   </details>
 
 ## Implementation
 
