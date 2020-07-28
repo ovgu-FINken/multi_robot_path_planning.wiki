@@ -96,17 +96,16 @@ Wherever possible, remarks were made.
   <summary> Integration with ROS nav_stack </summary>
 
   ### Integration with ROS [nav stack](https://wiki.ros.org/navigation)
-  Since the Collvoid algorithm is designed to avoid collisions with other robots, its major issue is the lack of handling static and temporary obstacles of the environment.
-  That is why, it is integrated into the ROS [move_base](https://wiki.ros.org/move_base).
-  In the original code, there were **two local planner plugins** implemented:
+  Because of the modularity everything was implemented in the ROS framework. 
+  In the original code, there were **two local planner plugins** implemented for the ROS [move_base](https://wiki.ros.org/move_base):
   * *local planner 1*: `DWALocalPlanner` = [Original DWA](https://wiki.ros.org/dwa_local_planner) augmented with collvoid scoring function ,
   * *local planner 2*: `CollvoidLocalPlanner` = self coded VO planner augmented with useful scoring functions
 
-  The main difference is: \
-  The **DWALocalPlanner** samples *several* velocities and scores them afterwards based on predefined criteria (including collvoid costs evaluating in terms of VOs), 
-  while the **CollvoidLocalPlanner** calculates *one* optimal velocity (based on the spatial information of the neighbors).
-  However, in order to consider also static obstacles, samples are created close to the optimal velocity and subsequently, scored similarly to the DWALocalPlanner.
-
+  The main difference is the order and method of sampling\
+  The **DWALocalPlanner** samples possible trajectories and scores them afterwards based on predefined criteria (including among other static obstacles, and *collvoid costs* evaluating in terms of VOs).
+  However, the **CollvoidLocalPlanner** first calculates the *optimal* velocities based on the VOs. 
+  Then, samples are created close to these velocities and subsequently scored similarly to the DWALocalPlanner. 
+  
 
   Apart from the local planner both implementations share the same components:\
   As global planner [Navfn](https://wiki.ros.org/navfn) is chosen.
