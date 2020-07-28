@@ -13,8 +13,7 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 During the research, the multi_robot_collision_avoidance ROS packages has been found (see [Research Results](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results)).
 Since this package was developed based on ROS Indigo distribution, it had to be migrated to Melodic and afterwards, adapted to the project's needs.
 In the original code, there were two planner plugins implemented. The one augmenting the DWALocalPlanner and one self-written planner called CollvoidLocalPlanner. 
-The main difference is: The DWA planner samples *several* velocities and scores them afterwards based on predefined criteria, while the CollvoidLocalPlanner directly calculates *one* velocity only (based on the spatial information of the neighbors).
-Both will be described and analyzed separately.
+The main difference lies in the sampling technique (as described in [this paper](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf)). Both will be described and analyzed separately.
 
 
 The core of Collvoid is the utilization of so called velocity obstacles. 
@@ -55,8 +54,7 @@ Wherever possible, remarks were made.
 
   ### Collvoid 
   #### Naming
-  The ROS package implements the algorithm described in [this](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf) paper
-  referred to as COCALU (Convex outline collision avoidance under localization uncertainty) [1].
+  The ROS package implements the algorithms described in [this](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf) and [this](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf) paper referred to as COCALU (Convex outline collision avoidance under localization uncertainty) [1, 8].
   This is because the code initially was the outcome of the Master thesis of Daniel Claes where the algorithm was called Collvoid (*coll*ision a*void*ance).
   With each paper published a new name was introduced in order to distinguish the algorithms (CALU, COCALU etc.).
   However in the code, the namespace "Collvoid" was maintained which is the reason for the same naming for this project.
@@ -92,6 +90,8 @@ Wherever possible, remarks were made.
 * [`6`] [Motion  Planning in  Dynamic  Environments using Velocity Obstacles](https://static.aminer.org/pdf/PDF/000/351/930/motion_planning_in_dynamic_environments_using_the_relative_velocity_paradigm.pdf)
 * [`7`] [Clearpath: Highly Parallel Collision Avoidance for Multi-Agent Simulation](http://gamma.cs.unc.edu/CA/ClearPath.pdf)
    </details>
+*[`8`] [Multi robot collision avoidance in a shared workspace](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf)
+
 
 ## Implementation
 
