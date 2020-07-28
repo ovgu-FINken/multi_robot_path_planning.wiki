@@ -12,13 +12,9 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 ## Introduction
 During the research, the multi_robot_collision_avoidance ROS packages has been found (see [Research Results](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Research-Results)).
 Since this package was developed based on ROS Indigo distribution, it had to be migrated to Melodic and afterwards, adapted to the project's needs.
-In the original code, there were two planner plugins implemented. The one augmenting the **DWALocalPlanner (COCALU with DWA)** and one planner called **CollvoidLocalPlanner (COCALU with Monte Carlo sampling)** (see [this paper](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf)). 
-The main difference lies in the sampling technique. Both will be described and analyzed separately.
 
+In the original code *two* planner plugins were implemented. One augmenting the **DWALocalPlanner (COCALU with DWA)** and one planner called **CollvoidLocalPlanner (COCALU with Monte Carlo sampling)** (see [this paper](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf)). The main difference lies in the *sampling technique*. However, both rely on the concept of so called *velocity obstacles*.
 
-The core of Collvoid is the utilization of so called velocity obstacles. 
-That is why the following sections will first give a short overview of [theoretical-background](#theoretical-background), while the remainder is explaining the actual [implementation](#implementation).
-Lastly, the evaluation results of the [benchmark](#benchmark-results) executed with Collvoid are listed.
 
 ## Validation
 Due to the scope and complexity of the original ROS package its exact functioning could not be retraced entirely.
