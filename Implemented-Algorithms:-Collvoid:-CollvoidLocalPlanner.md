@@ -42,19 +42,6 @@ Welcome to multi-robot path planning and collision avoidance with the Collvoid a
 
 
   ### Introspection into move_base 
-  while the CollvoidLocalPlanner calculates one optimal velocity (based on the spatial information of the neighbors). 
-  However, in order to consider also static obstacles, samples are created close to the optimal velocity and subsequently, scored similarly to the DWALocalPlanner
-
-  computeNewVelocity 
-  // collvoid::Vector2 pref_vel = collvoid::Vector2(goal_dir.x(), goal_dir.y());
-  // me_->computeNewVelocity(pref_vel, cmd_vel);
-
-  - reset all VOs
-  - computeObstacles
-  - determine closest agent/obstacle
-  - addNHConstraints
-  - add acceleration constraints
-  - use_dwa_score
-  - computeAgentVOs
-  - createClearpathSamples
-  - computeClearpathVelocity
+  Since the Collvoid algorithm is based on VOs and, thus, designed to avoid collisions with other robots, its major issue is the *lack of handling static and temporary obstacles* of the environment. 
+  So, the **CollvoidLocalPlanner** first calculates the optimal velocities with a rank using ClearPath algorithm. 
+  Then, the Monte Carlo sampling creates further velocities close to the optimal ones. If the sample falls within any VO, it is discarded. Subsequently, all of them get evaluated by their distances from the preferred velocity. Additionally, they are scored similarly to the DWALocalPlanner to also incorporate static obstacles.
