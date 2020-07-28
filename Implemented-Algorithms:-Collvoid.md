@@ -100,13 +100,13 @@ Wherever possible, remarks were made.
   In the original code, there were **two local planner plugins** implemented for the ROS [move_base](https://wiki.ros.org/move_base):
   * *local planner 1*: `DWALocalPlanner` = [Original DWA](https://wiki.ros.org/dwa_local_planner) augmented with collvoid scoring function ,
   * *local planner 2*: `CollvoidLocalPlanner` = self coded VO planner augmented with useful scoring functions
-
-  The main difference is the order and method of sampling\
-  The **DWALocalPlanner** samples possible trajectories and scores them afterwards based on predefined criteria (including among other static obstacles, and *collvoid costs* evaluating in terms of VOs).
-  However, the **CollvoidLocalPlanner** first calculates the *optimal* velocities based on the VOs. 
-  Then, samples are created close to these velocities and subsequently scored similarly to the DWALocalPlanner. 
   
-
+  #### Commonalities and Differences
+  The main difference is the sampling method:\
+  The ***DWALocalPlanner*** samples possible trajectories and scores them afterwards based on predefined criteria (including among other static obstacles, and *collvoid costs* evaluating in terms of VOs).
+  However, the ***CollvoidLocalPlanner*** first calculates the *optimal* velocities based on the VOs. 
+  Then, samples are created close to these velocities and subsequently scored similarly to the DWALocalPlanner. 
+ 
   Apart from the local planner both implementations share the same components:\
   As global planner [Navfn](https://wiki.ros.org/navfn) is chosen.
   Localization is done via [AMCL](https://wiki.ros.org/amcl).
@@ -114,6 +114,7 @@ Wherever possible, remarks were made.
   An image of the world serves as the basis of the static layer, whereas the obstacle layer is created by using laser scanner information.
   This includes static as well as dynamic obstacles.
 
+  #### Details
   Select one of the planners for further details on the implementation (params and insights into the move_base):
   * [DWALocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-DWALocalPlanner)
   * [CollvoidLocalPlanner](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid:-CollvoidLocalPlanner)
