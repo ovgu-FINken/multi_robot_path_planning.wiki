@@ -50,14 +50,14 @@ Wherever possible, remarks were made.
 
   ### Collvoid 
   #### Naming
-  The ROS package implements the algorithms described in [this](http://www.willowgarage.com/sites/default/files/2012%20IROS%20Collision%20avoidance%20under%20bounded%20localization%20uncertainty.pdf) and [this](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf) paper referred to as COCALU (Convex outline collision avoidance under localization uncertainty) [[`1`] , i.e. **COCALU with Monte Carlo sampling** and **COCALU with DWA** [`8`].
+  The ROS package implements the algorithms described in [this](https://link.springer.com/content/pdf/10.1007%2Fs10514-018-9726-5.pdf) paper, i.e. **COCALU with Monte Carlo sampling** and **COCALU with DWA** (Convex outline collision avoidance under localization uncertainty) [`8`].
   This is because the code initially was the outcome of the Master thesis of Daniel Claes where the algorithm was called Collvoid (*coll*ision a*void*ance).
   With each paper published a new name was introduced in order to distinguish the algorithms (CALU, COCALU etc.).
-  However in the code, the namespace "Collvoid" was maintained which is the reason for the same naming for this project.
+  However in the code, the namespace **"Collvoid"** was maintained which is the reason for the same naming for this project.
 
   #### Approach
   In contrast to other approaches using global  positioning (e.g. overhead  tracking  camera) or assuming perfect sensing,
-  the Collvoid program combines the velocity obstacle approach with individual on-board localization (AMCL) and navigation.
+  Collvoid combines the velocity obstacle approach with individual on-board localization (AMCL) and navigation.
   It is based on:
 
   * decentralized independent computation of actions,
@@ -71,7 +71,7 @@ Wherever possible, remarks were made.
 
   To compute new collision-free velocities, instead of NH-ORCA (see section [Velocity Obstacles](#velocity-obstacles)), another algorithm called **ClearPath** [`7`] is employed.
   Here, the velocity chosen is either "on the intersection of two line segments of any two velocity obstacle, 
-  or the projection of the preferred velocity onto the closest leg of each velocity obstacle. 
+  or the projection of the preferred velocity onto the closest leg of each velocity obstacle." 
   [`1`]
   </details>
 
