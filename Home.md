@@ -16,7 +16,7 @@ During that time, every member decided on an algorithm which mainly determined t
 
 Basically, we came up with two different approaches in terms of coding: 
 - migrating and enhancing an existing ROS package including ROS move base, 
-- Coding of the algorithm from scratch (without ROS move base).
+- Coding of the path planning algorithm from scratch (without ROS move base).
 
 A big hurdle for all of us was lacking knowledge about ROS and its components. That is why we want to provide some help for the future teams (see [Helpful links for ROS](#ROS-Helpful)).
 
