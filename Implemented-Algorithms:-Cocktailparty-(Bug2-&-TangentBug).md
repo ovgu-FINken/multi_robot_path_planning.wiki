@@ -14,11 +14,15 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 
 ##Background
 
-  <details>
-  <summary> Bug2 </summary>
+<details>
+<summary> Bug2 </summary>
 
-  <details>
-  <summary> TangentBug </summary>
+</details>
+
+<details>
+<summary> TangentBug </summary>
+
+</details>
 
 ##Implementation
 
