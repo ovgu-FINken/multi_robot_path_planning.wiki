@@ -7,3 +7,19 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 - [Implementation](#implementation)
 - [Benchmark Results](#benchmark-results)
 <!-- TOC END -->
+
+##Introduction
+
+##Validation
+
+##Background
+
+  <details>
+  <summary> Bug2 </summary>
+
+  <details>
+  <summary> TangentBug </summary>
+
+##Implementation
+
+##Benchmark Results
