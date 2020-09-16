@@ -10,6 +10,12 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 
 ## Introduction
 
+Don't be confused by the name of the project, it's just a working title.
+
+Imagine a cocktail party. A guest decides to talk to someone. He accomplishes this by maneuvering between tables, chairs, and other guests, planning his path “on the fly” and not consulting with other people about his or their intended motion. He assumes that other people mean well, and so as long as he somehow takes into account their movements, it is safe to move at a minimal distance from them.
+
+The goal of this project was to implement exactly this behaviour on multiple robots. It was archieved by implementing a simple, for this purpose adapted, Bug2 algorithm which was later transformed to a TangentBug algorithm.
+
 ## Validation
 
 ## Background
