@@ -8,11 +8,11 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 - [Benchmark Results](#benchmark-results)
 <!-- TOC END -->
 
-##Introduction
+## Introduction
 
-##Validation
+## Validation
 
-##Background
+## Background
 
 <details>
 <summary> Bug2 </summary>
@@ -24,6 +24,6 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 
 </details>
 
-##Implementation
+## Implementation
 
-##Benchmark Results
+## Benchmark Results
