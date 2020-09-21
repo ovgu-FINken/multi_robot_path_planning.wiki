@@ -12,17 +12,46 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 
 Imagine a cocktail party with tons of people. A guest decides to talk to someone. He or she accomplishes this by maneuvering between tables, chairs, and other guests, planning his path “on the fly” and not consulting with other people about his or their intended motion. He assumes that other people mean well, and so as long as he somehow takes into account their movements, it is safe to move at a minimal distance from them.
 
-The goal of this project was to implement exactly this behaviour on multiple robots. It was archieved by implementing a simple, for this purpose adapted, Bug2 algorithm which was later transformed to a TangentBug algorithm.
+The goal of this project was to implement exactly this behavior on multiple robots. It was archived by implementing a simple, for this purpose adapted, Bug2 algorithm which was later transformed to a TangentBug algorithm.
 
 ## Background
 
+All Bug type algorithms are based on the fact that the shortest distance between two points is a straight line.
+Therefore, the efforts to find the path for a mobile robot are such that to make it as close as possible to the straight line that
+crosses the start and the end point. When this cannot be obtained as, for example, an environment with obstacles, the
+algorithms tries first to contour the obstacles and then it resumes the path by following the Origin- Destiny line. <br> 
+
 <details>
-<summary> Bug2 </summary>
+<summary> Bug2 </summary> <br>
+
+**General algorithm:** <br>
+
+1. Move along the M-line (line from the start *S* to the goal *G*) until one of the following happens: <br>
+ (a) The goal is reached. The procedure stops <br>
+ (b) An obstacle is encountered. Go to step 2.
+2. Using the accepted local direction, follow the obstacle boundary until one of these occurs: <br>
+ (a) The robot meets the M-line at a point between the wall-hit-point *H* and *G* that satisfies the leave condition. Go to Step 1.
+ (b) The condition of target non-reachability is satisfied. The procedure terminates. <br>
+
+**Multi-robot Adaptions:**
+
+1. Safety distance:
+  Since the Bug2 algorithm assumes tactile sensing and we don't want in our scenario the robot to collide with the wall nor other robots before it changes its direction, a safety distance had to be implemented. <br>
+
+2. Leaving condition for infinity cycles:
+
 
 </details>
 
 <details>
 <summary> TangentBug </summary>
+The TangentBug iterates between two behaviors: **motion-to-goal** and **boundary-following**. These behaviors are different
+than in the Bug2 approaches.
+In the **motion-to-goal** mode, the robot moves in a straight line towards the goal or towards a vertex of an obstacle for
+which the path through that vertex is the shortest know path. If the robot has to move away from the goal, the **boundary-
+following** mode is initiated and the shortest distance between the sensed boundary and the goal is memorized.
+While moving around the obstacle’s boundary it is checked if the memorized distance *d* is still the shortest distance to the goal. The robot stops moving along an obstacle’s boundary once it finds a point with a shorter distance to the goal than *d*. If such a point is found the robot resumes the **motion-to-goal** mode.
+
 
 </details>
 
