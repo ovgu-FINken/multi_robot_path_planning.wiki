@@ -14,8 +14,6 @@ Imagine a cocktail party with tons of people. A guest decides to talk to someone
 
 The goal of this project was to implement exactly this behaviour on multiple robots. It was archieved by implementing a simple, for this purpose adapted, Bug2 algorithm which was later transformed to a TangentBug algorithm.
 
-## Validation
-
 ## Background
 
 <details>
