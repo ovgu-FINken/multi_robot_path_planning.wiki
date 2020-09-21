@@ -97,6 +97,29 @@ For complete log data and data processing, please, refer to the respective csv a
 <details>
 <summary> TB3 World </summary>
 
+**World & Waypoints:** <br>
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3World.png" width="300"/> <br>
+
+**Benchmark Settings:** <br>
+
+`({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 5,
+  "formation": "dense_block",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "turtlebot3.world",
+  "wp_threshold": 0.2,
+  "wp_map": "tb3_edge",
+  "rounds": 1,
+  "end_procedure": "start",
+  "include_start_time": false
+  })`
+ 
 **Bug2**
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_2.png" width="450"/>
@@ -110,6 +133,29 @@ For complete log data and data processing, please, refer to the respective csv a
 <details>
 <summary> Two-Rooms World (4 robots) </summary>
 
+**World & Waypoints:** <br>
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TwoRoomsWorld.png" width="300"/> <br>
+
+**Benchmark Settings:** <br>
+
+`({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 4,
+  "formation": "two_rooms",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "tworooms.world",
+  "wp_threshold": 0.2,
+  "wp_map": "two_rooms",
+  "rounds": 1,
+  "end_procedure": "despawn",
+  "include_start_time": false
+  })`
+
 **Bug2**
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_2.png" width="450"/>
@@ -122,6 +168,26 @@ For complete log data and data processing, please, refer to the respective csv a
 
 <details>
 <summary> Two-Rooms World (8 robots) </summary>
+
+**Benchmark Settings:**
+
+`({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 8,
+  "formation": "two_rooms",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "tworooms.world",
+  "wp_threshold": 0.2,
+  "wp_map": "two_rooms",
+  "rounds": 1,
+  "end_procedure": "despawn",
+  "include_start_time": false
+  })`
+
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8RobotsTBug.png" width="450"/>
 
 
