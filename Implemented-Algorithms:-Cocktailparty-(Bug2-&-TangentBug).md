@@ -80,13 +80,19 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 ## Benchmark Results
 
+All experiments on the cocktailparty algorithms were run 10 times (except for the scenario with 8 robots which was run only once due to the overall duration).
+
 **Overview**
+
+With 4 robots the DWA-Local-Planner clearly outperforms any of the other algorithms in the Two-Room-Scenario . The Bug2, TangentBug and the Collvoid-Local-Planer show an almost similar outcome. In the TB3-World on the other hand the Bug2 and TangentBug show a bit better result than the DWA-Local_planner and any of the three outperform the Collvoid-Local-Planner.
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="450"/>
 
+If we take a look at the Two-Room-Scenario with 8 robots, we surprisingly recognize that both of the bug algorithms work significantly better than the other two algorithms. But since this is the result of just 1 benchmark run we should not make rash conclusions.
+
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8Robots.png" width="550"/>
 
-For complete log data and data processing, please, refer to the respective csv and excel files
+For complete log data and data processing, please, refer to the respective csv and excel files.
 
 **Details**
 
