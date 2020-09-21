@@ -81,8 +81,7 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 **Overview**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="550"/>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="500"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="500"/>
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8Robots.png" width="550"/>
 
@@ -99,13 +98,11 @@ For complete log data and data processing, please, refer to the respective csv a
 
 **Bug2**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_1.png" width="550"/>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_1.png" width="500"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_2.png" width="500"/>
 
 **TangentBug**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_1.png" width="550"/>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_1.png" width="500"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="500"/>
 
 </details>
 
@@ -114,16 +111,17 @@ For complete log data and data processing, please, refer to the respective csv a
 
 **Bug2**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_1.png" width="550"/>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_2.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_1.png" width="500"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_2.png" width="500"/>
 
 **TangentBug**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="550"/>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="500"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="500"/>
 
 </details>
 
 <details>
 <summary> Two-Rooms World (8 robots) </summary>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="500"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8RobotsTBug.png" width="500"/>
+
+
 </details>
