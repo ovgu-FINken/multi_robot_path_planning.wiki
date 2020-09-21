@@ -48,8 +48,6 @@ In the Bug2 algorithm, the robot starts moving directly toward the destination. 
 <details>
 <summary> TangentBug </summary> <br>
 
-**General algorithm:** <br>
-
 The TangentBug iterates also between two behaviors: **motion-to-goal** and **boundary-following**. <br> 
 These behaviors are nevertheless different than in the Bug2 approach.
 
@@ -57,6 +55,9 @@ In the **motion-to-goal** mode, the robot moves in a straight line towards the g
 which the path through that vertex is the shortest known path. If the robot has to move away from the goal, the **boundary-
 following** mode is initiated and the shortest distance between the sensed boundary and the goal is memorized.
 While moving around the obstacle’s boundary it is checked if the memorized distance *d* is still the shortest distance to the goal. The robot stops moving along an obstacle’s boundary once it finds a point with a shorter distance to the goal than *d*. If such a point is found the robot resumes the **motion-to-goal** mode.
+
+**General algorithm:** <br>
+
 
 **Multi-robot Adaptions:**
 
@@ -81,7 +82,7 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 **Overview**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="400"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="450"/>
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8Robots.png" width="550"/>
 
@@ -98,11 +99,11 @@ For complete log data and data processing, please, refer to the respective csv a
 
 **Bug2**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_1.png" width="400"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_2.png" width="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_2.png" width="450"/>
 
 **TangentBug**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_1.png" width="400"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="450"/>
 
 </details>
 
@@ -111,17 +112,17 @@ For complete log data and data processing, please, refer to the respective csv a
 
 **Bug2**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_1.png" width="400"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_2.png" width="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_2.png" width="450"/>
 
 **TangentBug**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="400"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="450"/>
 
 </details>
 
 <details>
 <summary> Two-Rooms World (8 robots) </summary>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="400"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8RobotsTBug.png" width="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8RobotsTBug.png" width="450"/>
 
 
 </details>
