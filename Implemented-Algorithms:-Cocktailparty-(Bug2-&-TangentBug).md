@@ -81,11 +81,10 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 **Overview**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room4Robots.png" width="500"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="550"/>
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/Tb3World4Robots.png" width="500"/>
-
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room8Robots.png" width="500"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8Robots.png" width="550"/>
 
 For complete log data and data processing, please, refer to the respective csv and excel files
 
@@ -97,10 +96,32 @@ For complete log data and data processing, please, refer to the respective csv a
 
 <details>
 <summary> TB3 World </summary>
+
+**Bug2**
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3Bug2_1.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="550"/>
+
+**TangentBug**
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_1.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="550"/>
+
 </details>
 
 <details>
 <summary> Two-Rooms World (4 robots) </summary>
+
+**Bug2**
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_1.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomBug2_2.png" width="550"/>
+
+**TangentBug**
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="550"/>
+
 </details>
 
 <details>
