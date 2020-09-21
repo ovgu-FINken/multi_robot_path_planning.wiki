@@ -170,6 +170,11 @@ For complete log data and data processing, please, refer to the respective csv a
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="450"/>
 
+**Result:**
+Both algorithm show almost the same outcome. That's because the TangentBug algorithm calculates almost the same path for the robot than the Bug2. This could be changed by increasing the vision_radius (an parameter of the TangentBug algorithm). But this wasn't be tested.<br>
+Furthermore in this scenario it doesn't really matter if the robot circulates right or left around the obstacles. This could also be a reason why the two algorithms result in almost the same outcome. 
+Another thing which you can really good see in this diagrams is that there are more obstacles on the way to G1 and G3 than on the way to the other goals since the robots on average simply need longer for these paths.
+
 </details>
 
 <details>
