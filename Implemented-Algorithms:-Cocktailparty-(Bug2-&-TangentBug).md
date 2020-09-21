@@ -78,3 +78,8 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 </details>
 
 ## Benchmark Results
+
+**Overview**
+
+![2Rooms4Robots](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room4Robots.png) ![TB3World4Robots](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/Tb3World4Robots.png)
+![2Rooms8Robots](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room8Robots.png)
