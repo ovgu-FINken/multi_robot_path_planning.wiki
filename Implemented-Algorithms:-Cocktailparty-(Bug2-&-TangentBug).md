@@ -2,7 +2,6 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 
 <!-- TOC START min:1 max:1 link:true asterisk:false update:true -->
 - [Introduction](#introduction)
-- [Validation](#validation)
 - [Background](#background)
 - [Implementation](#implementation)
 - [Benchmark Results](#benchmark-results)
@@ -63,5 +62,10 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 </details>
 
 ## Implementation
+<details>
+<summery> Integration with benchmark </summary>
+<summery> Packages </summary>
+<summery> Nodes, Namespaces, Topics </summary>
+</details>
 
 ## Benchmark Results
