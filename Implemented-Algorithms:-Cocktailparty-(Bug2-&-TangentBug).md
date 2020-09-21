@@ -23,6 +23,7 @@ algorithms tries first to contour the obstacles and then it resumes the path by 
 
 <details>
 <summary> Bug2 </summary> <br>
+In the Bug2 algorithm, the robot starts moving directly toward the destination. When an obstacle is found, the obstacle-hit-point is memorized and the robot begins contouring it .If the robot finds the origin destiny line so called M-line again and this possible leaving point is closer to the goal than the memorized hit point the robot will resume moving to the destiny point. <br><br>
 
 **General algorithm:** <br>
 
@@ -31,7 +32,7 @@ algorithms tries first to contour the obstacles and then it resumes the path by 
  (b) An obstacle is encountered. Go to step 2.
 2. Using the accepted local direction, follow the obstacle boundary until one of these occurs: <br>
  (a) The robot meets the M-line at a point between the wall-hit-point *H* and *G* that satisfies the leave condition. Go to Step 1.
- (b) The condition of target non-reachability is satisfied. The procedure terminates. <br>
+ (b) The condition of target non-reach-ability is satisfied. The procedure terminates. <br>
 
 **Multi-robot Adaptions:**
 
@@ -44,13 +45,19 @@ algorithms tries first to contour the obstacles and then it resumes the path by 
 </details>
 
 <details>
-<summary> TangentBug </summary>
-The TangentBug iterates between two behaviors: **motion-to-goal** and **boundary-following**. These behaviors are different
-than in the Bug2 approaches.
+<summary> TangentBug </summary> <br>
+
+**General algorithm:** <br>
+
+The TangentBug iterates also between two behaviors: **motion-to-goal** and **boundary-following**. <br> 
+These behaviors are nevertheless different than in the Bug2 approach.
+
 In the **motion-to-goal** mode, the robot moves in a straight line towards the goal or towards a vertex of an obstacle for
-which the path through that vertex is the shortest know path. If the robot has to move away from the goal, the **boundary-
+which the path through that vertex is the shortest known path. If the robot has to move away from the goal, the **boundary-
 following** mode is initiated and the shortest distance between the sensed boundary and the goal is memorized.
 While moving around the obstacle’s boundary it is checked if the memorized distance *d* is still the shortest distance to the goal. The robot stops moving along an obstacle’s boundary once it finds a point with a shorter distance to the goal than *d*. If such a point is found the robot resumes the **motion-to-goal** mode.
+
+**Multi-robot Adaptions:**
 
 
 </details>
