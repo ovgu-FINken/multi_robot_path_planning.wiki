@@ -81,9 +81,28 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 **Overview**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room4Robots.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room4Robots.png" width="500"/>
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/Tb3World4Robots.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/Tb3World4Robots.png" width="500"/>
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room8Robots.png" width="550"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/log/2Room8Robots.png" width="500"/>
 
+For complete log data and data processing, please, refer to the respective csv and excel files
+
+**Details**
+
+<details>
+<summary> Params </summary>
+</details>
+
+<details>
+<summary> TB3 World </summary>
+</details>
+
+<details>
+<summary> Two-Rooms World (4 robots) </summary>
+</details>
+
+<details>
+<summary> Two-Rooms World (8 robots) </summary>
+</details>
