@@ -92,12 +92,20 @@ If we take a look at the Two-Room-Scenario with 8 robots, we surprisingly recogn
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8Robots.png" width="550"/>
 
-For complete log data and data processing, please, refer to the respective csv and excel files.
+For complete log data and data processing, please, refer to the respective [csv and excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/cocktailparty_algorithm/cocktailparty_algorithm/res/)
 
 **Details**
 
 <details>
-<summary> Params </summary>
+<summary> Parameter </summary>
+
+* Most important parameter for the benchmark is the maximum velocity = 0.22m/s
+* Especially for the TangentBug an important parameter is the vision_radius = 1m
+   * The smaller the robot more likely uses wall following mode.
+   * The bigger the robot more likely uses tangent mode.
+* For complete parameter set see Bug2 param file
+* For complete parameter set see TangentBug param file
+
 </details>
 
 <details>
