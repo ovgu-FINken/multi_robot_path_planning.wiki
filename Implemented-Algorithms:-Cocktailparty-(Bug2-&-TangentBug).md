@@ -71,5 +71,8 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 <details>
 <summary> Nodes, Namespaces, Topics </summary>
 </details>
+<details>
+<summary> Parameters </summary>
+</details>
 
 ## Benchmark Results
