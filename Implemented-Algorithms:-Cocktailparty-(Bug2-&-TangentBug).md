@@ -63,13 +63,13 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 ## Implementation
 <details>
-<summery> Integration with benchmark </summary>
+<summary> Integration with benchmark </summary>
 </details>
 <details>
-<summery> Packages </summary>
+<summary> Packages </summary>
 </details>
 <details>
-<summery> Nodes, Namespaces, Topics </summary>
+<summary> Nodes, Namespaces, Topics </summary>
 </details>
 
 ## Benchmark Results
