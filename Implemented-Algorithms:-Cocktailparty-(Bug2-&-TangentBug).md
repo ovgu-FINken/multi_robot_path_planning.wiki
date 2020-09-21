@@ -64,7 +64,11 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 ## Implementation
 <details>
 <summery> Integration with benchmark </summary>
+</details>
+<details>
 <summery> Packages </summary>
+</details>
+<details>
 <summery> Nodes, Namespaces, Topics </summary>
 </details>
 
