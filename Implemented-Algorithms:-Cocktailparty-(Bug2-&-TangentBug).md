@@ -20,11 +20,11 @@ The goal of this project was to implement exactly this behavior on multiple robo
 All Bug type algorithms are based on the fact that the shortest distance between two points is a straight line.
 Therefore, the efforts to find the path for a mobile robot are such that to make it as close as possible to the straight line that
 crosses the start and the end point. When this cannot be obtained as, for example, an environment with obstacles, the
-algorithms tries first to contour the obstacles and then it resumes the path by following the Origin- Destiny line. <br> 
+algorithms tries first to contour the obstacles and then it resumes the path by following the origin destiny line. <br> 
 
 <details>
 <summary> Bug2 </summary> <br>
-In the Bug2 algorithm, the robot starts moving directly toward the destination. When an obstacle is found, the obstacle-hit-point is memorized and the robot begins contouring it .If the robot finds the origin destiny line so called M-line again and this possible leaving point is closer to the goal than the memorized hit point the robot will resume moving to the destiny point. <br><br>
+In the Bug2 algorithm, the robot starts moving directly toward the destination. When an obstacle is found, the obstacle-hit-point is memorized and the robot begins contouring it. If the robot finds the origin destiny line also called M-line during following this obstacle the robot will resume moving to the destiny point but only if this point on the M-Line is nearer to the goal than the memorized hit-point. <br><br>
 
 **General algorithm:** <br>
 
@@ -38,9 +38,14 @@ In the Bug2 algorithm, the robot starts moving directly toward the destination. 
 **Multi-robot Adaptions:**
 
 1. Safety distance:
-  Since the Bug2 algorithm assumes tactile sensing and we don't want in our scenario the robot to collide with the wall nor other robots before it changes its direction, a safety distance had to be implemented. <br>
+Since the Bug2 algorithm assumes tactile sensing and we don't want the robot to collide with the wall nor other robots before it changes its direction, a safety distance had to be implemented. <br>
+If the safety circle is free of obstacles, the robot can theoretically move in any direction without fear of collision independent from the movement of other robots. For this to work, the safety circle has to be bigger or equal to the sum of the robot size, the step size of the robot and maximal possible step size of the other robots.
 
 2. Leaving condition for infinity cycles:
+If the robot can not distinguish between static and dynamic obstacles it is important to implement an extra leaving condition for infinity loops during the wall following mode. The following pictures show an situation where this leaving condition is necessary.
+
+
+A robot starts with wall following at the wall *W1* and saves the hit-point. At some point a collection of robots are in its way. Since the robot can not distinguish between  wall and other robots he treats them as a wall and gets to *W2*. There will be no new hit-point because the robot thinks W1, the bunch of robots and W2 are one big wall. Then the collection of robots is driving away. There is no "bridge" between *W1* and *W2* anymore.For the robot its not possible to get to the M-Line again to leave the wall-following-mode...
 
 
 </details>
@@ -76,6 +81,9 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 </details>
 <details>
 <summary> Parameters </summary>
+
+
+a) <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/IMG_0070.jpg" width="200"/>  b) <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/IMG_0072.jpg" width="200"/>
 </details>
 
 ## Benchmark Results
