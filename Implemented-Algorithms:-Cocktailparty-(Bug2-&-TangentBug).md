@@ -24,7 +24,7 @@ algorithms tries first to contour the obstacles and then it resumes the path by 
 
 <details>
 <summary> Bug2 </summary> <br>
-In the Bug2 algorithm, the robot starts moving directly toward the destination. When an obstacle is found, the obstacle-hit-point is memorized and the robot begins contouring it. If the robot finds the origin destiny line also called M-line during following this obstacle the robot will resume moving to the destiny point but only if this point on the M-Line is nearer to the goal than the memorized hit-point. <br><br>
+In the Bug2 algorithm, the robot starts moving directly toward the destination. When an obstacle is found, the obstacle-hit-point is memorized and the robot begins contouring it. If the robot finds the origin destiny line also called M-line during following this obstacle the robot will resume moving to the destiny point but only if this point on the M-Line is closer to the goal than the memorized hit-point. <br><br>
 
 **General algorithm:** <br>
 
@@ -32,7 +32,7 @@ In the Bug2 algorithm, the robot starts moving directly toward the destination. 
  (a) The goal is reached. The procedure stops <br>
  (b) An obstacle is encountered. Go to step 2.
 2. Using the accepted local direction, follow the obstacle boundary until one of these occurs: <br>
- (a) The robot meets the M-line at a point between the wall-hit-point *H* and *G* that satisfies the leave condition. Go to Step 1.
+ (a) The robot meets the M-line at a point between the wall-hit-point *H* and *G* that satisfies the leave condition. Go to Step 1.<br>
  (b) The condition of target non-reach-ability is satisfied. The procedure terminates. <br>
 
 **Multi-robot Adaptions:**
@@ -44,8 +44,10 @@ If the safety circle is free of obstacles, the robot can theoretically move in a
 2. Leaving condition for infinity cycles:
 If the robot can not distinguish between static and dynamic obstacles it is important to implement an extra leaving condition for infinity loops during the wall following mode. The following pictures show an situation where this leaving condition is necessary.
 
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/image1.jpeg" height="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/image0.jpeg" height="400"/>
 
-A robot starts with wall following at the wall *W1* and saves the hit-point. At some point a collection of robots are in its way. Since the robot can not distinguish between  wall and other robots he treats them as a wall and gets to *W2*. There will be no new hit-point because the robot thinks W1, the bunch of robots and W2 are one big wall. Then the collection of robots is driving away. There is no "bridge" between *W1* and *W2* anymore.For the robot its not possible to get to the M-Line again to leave the wall-following-mode...
+A robot starts with wall following at the wall *W1* until a bunch of robots are in its way. Since the robot can not distinguish between  wall and other robots he treats them as a wall and gets to *W2*. After that the collection of robots is driving away. There is no "bridge" between *W1* and *W2* anymore. For the robot its not possible to get again to the M-Line and to leave the wall-following-mode...
 
 
 </details>
