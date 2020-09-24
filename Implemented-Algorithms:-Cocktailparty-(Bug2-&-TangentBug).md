@@ -64,7 +64,7 @@ following** mode is initiated and the shortest distance between the sensed bound
 While moving around the obstacle’s boundary it is checked if the memorized distance *d* is still the shortest distance to the goal. The robot stops moving along an obstacle’s boundary once it finds a point with a shorter distance to the goal than *d*. If such a point is found the robot resumes the **motion-to-goal** mode.
 
 **General algorithm:** <br>
-1. Repeat
+1. Repeat<br>
    a) Compute continuous range segments in view. <br>
    b) Move toward n∈{T,O} that minimize h(x,n) = d(x,n) + d(n,q_goal) <br>
       With: T -> Target, O -> Discontinuity Point, x -> robots position, n -> waypoint, q_goal -> Zielposition <br>
@@ -73,9 +73,9 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
    b) The value of h(x,n) begins to increase. <br>
 2. Follow Boundary continuing in same direction as before repeating and update d_reach (distance current position to goal) and d_followed (shortest distance from sensed boundary to goal) <br>
   until: <br>
-   a) Goal is reached.
-   b) a complete cycle is performed (goal is unreachable).
-   c) d_reach < d_followed. Go to step 1.
+   a) Goal is reached.<br>
+   b) a complete cycle is performed (goal is unreachable).<br>
+   c) d_reach < d_followed. Go to step 1.<br>
       
    
    
