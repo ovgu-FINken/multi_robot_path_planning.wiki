@@ -64,6 +64,10 @@ following** mode is initiated and the shortest distance between the sensed bound
 While moving around the obstacle’s boundary it is checked if the memorized distance *d* is still the shortest distance to the goal. The robot stops moving along an obstacle’s boundary once it finds a point with a shorter distance to the goal than *d*. If such a point is found the robot resumes the **motion-to-goal** mode.
 
 **General algorithm:** <br>
+
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TangetBug.png" height="200"/>
+
+
 1. Repeat<br>
    a) Compute continuous range segments in view. <br>
    b) Move toward n∈{T,O} that minimize h(x,n) = d(x,n) + d(n,q_goal) <br>
@@ -76,6 +80,8 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
    a) Goal is reached.<br>
    b) a complete cycle is performed (goal is unreachable).<br>
    c) d_reach < d_followed. Go to step 1.<br>
+
+
       
    
    
