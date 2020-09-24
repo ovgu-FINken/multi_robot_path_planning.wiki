@@ -67,12 +67,12 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 1. Repeat<br>
    a) Compute continuous range segments in view. <br>
    b) Move toward n∈{T,O} that minimize h(x,n) = d(x,n) + d(n,q_goal) <br>
-      With: T -> Target, O -> Discontinuity Point, x -> robots position, n -> waypoint, q_goal -> Zielposition <br>
-   until: <br>
+        With: T -> Target, O -> Discontinuity Point, x -> robots position, n -> waypoint, q_goal -> Zielposition <br>
+   **until:** <br>
    a) Goal is encountered. <br>
    b) The value of h(x,n) begins to increase. <br>
 2. Follow Boundary continuing in same direction as before repeating and update d_reach (distance current position to goal) and d_followed (shortest distance from sensed boundary to goal) <br>
-  until: <br>
+  **until:** <br>
    a) Goal is reached.<br>
    b) a complete cycle is performed (goal is unreachable).<br>
    c) d_reach < d_followed. Go to step 1.<br>
