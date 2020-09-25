@@ -65,29 +65,27 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 
 **General algorithm:** <br>
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TangetBug.png" height="200"/>
-
-
 1. Repeat<br>
    a) Compute continuous range segments in view. <br>
-   b) Move toward n∈{T,O} that minimize h(x,n) = d(x,n) + d(n,q_goal) <br>
-        With: T -> Target, O -> Discontinuity Point, x -> robots position, n -> waypoint, q_goal -> Zielposition <br>
+   b) Move toward *n∈{T,O}* that minimize the heuristic *h(x,n) = d(x,n) + d(n,q_goal)* <br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;With: *T* ≙ Target, *O* ≙ discontinuity point, *x* ≙ robot position, *n* ≙ waypoint, *q_goal* ≙ goal position, *d(u,v)* ≙ distance function <br>
    **until:** <br>
    a) Goal is encountered. <br>
-   b) The value of h(x,n) begins to increase. <br>
+   b) The value of *h(x,n)* begins to increase. <br>
 2. Follow Boundary continuing in same direction as before repeating and update d_reach (distance current position to goal) and d_followed (shortest distance from sensed boundary to goal) <br>
   **until:** <br>
    a) Goal is reached.<br>
    b) a complete cycle is performed (goal is unreachable).<br>
-   c) d_reach < d_followed. Go to step 1.<br>
+   c) *d_reach* < *d_followed*. Go to step 1.<br>
 
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TangetBug.png" height="350"/>
 
-      
-   
-   
+The picture shows the TangentBug algorithm for one robot: *H* ≙ hit point, *D* ≙ depart point, *sw* ≙ switch point (switch from motion-to-goal to wall-following), *L* ≙ leaving point (*d_reach* < *d_followed*)
 
-   
+**Discontinuity Points:** <br>
 
+If the way to the goal is blocked from an obstacle, the TangentBug algorithm is calculating discontinuity points which operate as waypoint for the robots. Discontinuity in this context describes the transition from no obstacle detected and there is an obstacle or the other way round (see picture).
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/DiscontinuityPoints.png" height="350"/>
 
 
 **Multi-robot Adaptions:**
@@ -98,9 +96,6 @@ While moving around the obstacle’s boundary it is checked if the memorized dis
 ## Implementation
 <details>
 <summary> Integration with benchmark </summary>
-</details>
-<details>
-<summary> Packages </summary>
 </details>
 <details>
 <summary> Nodes, Namespaces, Topics </summary>
