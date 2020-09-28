@@ -9,7 +9,7 @@ Select for further details:
 | [Collvoid/DWA](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Collvoid) | decentralised | yes       | Navfn (Dijkstra) | two implementations: <br> ***1. DWA planner*** augmented with additional collvoid scoring function using velocity obstacles (VOs),<br> ***2. Collvoid planner*** using VOs augmented with scoring functions for static obstacles |
 | [Cocktailparty]()                                                                                             | decentralised | no        | /                | two implementations: <br> ***1. Bug2*** <br> ***2. TangentBug***                                                                                                                                                                                                                  |
 | [??]()                                                                                                         | decentralised | no        | ?                | reactive with VOs ...?                                                                                                                                                                                                           |
-
+| [Path Costmap](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/Implemented-Algorithms:-Path-Costmap)                                                                                             | decentralised | yes        | /     | path plans of other robots increase costs to cross their path or to follow the same path
 
 ### Overview of Results
 The value provided here is the *average total waypoint time of one robot* (in minutes).
