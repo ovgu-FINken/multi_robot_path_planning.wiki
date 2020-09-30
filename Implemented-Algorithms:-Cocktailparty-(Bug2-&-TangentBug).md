@@ -7,6 +7,7 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 - [Background](#background)
 - [Implementation](#implementation)
 - [Benchmark Results](#benchmark-results)
+- [Evaluation](#evaluation)
 <!-- TOC END -->
 
 ## Introduction
@@ -37,15 +38,15 @@ In the Bug2 algorithm, the robot starts moving directly toward the destination. 
 
 **Multi-robot Adaptions:**
 
-1. Safety distance:
+1. **Safety distance:**
 Since the Bug2 algorithm assumes tactile sensing and we don't want the robot to collide with the wall nor other robots before it changes its direction, a safety distance had to be implemented. <br>
 If the safety circle is free of obstacles, the robot can theoretically move in any direction without fear of collision independent from the movement of other robots. For this to work, the safety circle has to be bigger or equal to the sum of the robot size, the step size of the robot and maximal possible step size of the other robots.
 
-2. Leaving condition for infinity cycles:
+2. **Leaving condition for infinity cycles:**
 If the robot can not distinguish between static and dynamic obstacles it is important to implement an extra leaving condition for infinity loops during the wall following mode. The following pictures show an situation where this leaving condition is necessary.
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/image1.jpeg" height="400"/>
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/image0.jpeg" height="400"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/image1.jpeg" height="350"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/image0.jpeg" height="350"/>
 
 A robot starts with wall following at the wall *W1* until a bunch of robots are in its way. Since the robot can not distinguish between  wall and other robots he treats them as a wall and gets to *W2*. After that the collection of robots is driving away. There is no "bridge" between *W1* and *W2* anymore. For the robot its not possible to get again to the M-Line and to leave the wall-following-mode...
 
@@ -56,7 +57,7 @@ A robot starts with wall following at the wall *W1* until a bunch of robots are 
 <summary> TangentBug </summary> <br>
 
 The TangentBug iterates also between two behaviors: **motion-to-goal** and **boundary-following**. <br> 
-These behaviors are nevertheless different than in the Bug2 approach.
+These behaviors are nevertheless different than in the Bug2 approach.<br>
 
 In the **motion-to-goal** mode, the robot moves in a straight line towards the goal or towards a vertex of an obstacle for
 which the path through that vertex is the shortest known path. If the robot has to move away from the goal, the **boundary-
@@ -89,6 +90,14 @@ If the way to the goal is blocked from an obstacle, the TangentBug algorithm is 
 
 
 **Multi-robot Adaptions:**
+
+1. **(Safety) distances:** Two distances are important for navigating without collisions. First of all a safety distance like in the Bug2 algorithm which gives the robots time to react before they may collide. Second, a prediscribed distance to other obstacles which the robots will be consider during caculating the next wapoint during the motion-to-goal mode. Because of the second distance only dynamic obstacles which will enter the safety circel of the robot will force the it to start collision avoidance. This helps a little bit to distinguish between dynamic and static obstacles. 
+
+2. **Detecting infinity cycles:** Similar to the Bug2 algorithm it could happen that the robots end up in infinity cycle. If the robots start with the boundary-following-mode they measure the shortest distance from the sensed boundary to the goal *d_followed*. They will only stop cycling around the obstacle if *d_reach* (distance from robots position to goal) falls under *d_followed*. If the robot get distracted from an obstacle boundary to another and did not leave the boundary-following-mode during that it could happen that *d_reach* never will be smaller than *d_follow* . To leave  infinity cycles the algorithm has to detect them and update *d_followed* accordingly.
+
+3. **Priority rules:** Since the robots will not, like in Bug2, turn in one prescribed direction to avoid collision with obstacles, some priority rules have to be implemented. These are depending on in which direction they will turn to avoid the collision. Furthermore it is important to distinguish as good as possible between other robots and static obstacles (see No.1 Safety distances). <br>
+Independenly on the boundary-following or motion-to-goal mode, robots which would turn left if they detect an obstacle, have to wait until the area in which they want to drive is clear. All other robots will porceed with collision avoidance after the boundary-following method. If the robots could not distinguish between dynamic and static obstacle this procedure would cause that some robots will wait for ever. <br>
+Because it sometimes happens that the distinction doesn't work, it isalso important to implement a time out after which the robot will proceed with the algorithm.
 
 
 </details>
