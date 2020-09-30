@@ -252,7 +252,7 @@ Another thing you can see in the diagrams is, that the difference between the ro
   "include_start_time": false
   })`
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room8RobotsTBug.png" width="450"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsTBug.png" width="450"/>
 
 **Observations:**
 The TangentBug algorithm is still better than the Bug2 algorithm. Just the end is a little bit out of order. The reason for that is that the despawning somehow didn't work with 8 robots with the TangentBug. Therefore, some deactivated robots before the last target made it difficult for the others to finish the benchmark.
