@@ -108,7 +108,9 @@ Because it sometimes happens that the distinction doesn't work, it isalso import
 </details>
 <details>
 <summary> Nodes, Namespaces, Topics </summary>
-[Node graph for 4 robots](https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/cocktailparty_res/rosgraph.png)
+
+[Node graph for 4 robots](cocktailparty_res/rosgraph.png)
+
 </details>
 <details>
 <summary> Parameters </summary>
