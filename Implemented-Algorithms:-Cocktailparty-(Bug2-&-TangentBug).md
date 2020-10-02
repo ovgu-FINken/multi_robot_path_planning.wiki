@@ -1,5 +1,3 @@
-!!!!!!!!!!!WIP!!!!!!!!!!!!
-
 Welcome to multi-robot path planning and collision avoidance with the Cocktailparty algorithm!
 
 <!-- TOC START min:1 max:1 link:true asterisk:false update:true -->
@@ -14,7 +12,7 @@ Welcome to multi-robot path planning and collision avoidance with the Cocktailpa
 
 Imagine a cocktail party with tons of people. A guest decides to talk to someone. He or she accomplishes this by maneuvering between tables, chairs, and other guests, planning his path “on the fly” and not consulting with other people about his or their intended motion. He assumes that other people mean well, and so as long as he somehow takes into account their movements, it is safe to move at a minimal distance from them.
 
-The goal of this project was to implement exactly this behavior on multiple robots. It was archived by implementing a simple, for this purpose adapted, Bug2 algorithm which was later transformed to a TangentBug algorithm.
+The idea of the cocktailparty algorithms was to implement exactly this behavior on multiple robots. It was archived by implementing a simple, for this purpose adapted, Bug2 algorithm which was later transformed to a TangentBug algorithm.
 
 ## Background
 
@@ -230,7 +228,7 @@ For complete log data and data processing, please, refer to the respective [csv 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/cocktailparty_res/Tb3TBug.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="450"/>
 
 **Observations:** <br>
-Both algorithms show almost the same outcome. Because in this scenario it doesn't really matter if the robot circulates right or left around the obstacles and the Bug2 algorithm will be most of the time on the MLine (shortest distance to the goal) since the obstacles are small and don't lead to big detours on the way to the goal.<br>
+Both algorithms show almost the same outcome. Because in this scenario it doesn't really matter if the robot circulates right or left around the obstacles. Furthermore the Bug2 algorithm will be most of the time on the MLine (shortest distance to the goal) since the obstacles are small and won’t lead to big detours on the way to the goal.<br>
 
 </details>
 
@@ -304,3 +302,8 @@ Another thing you can see in the diagrams is, that the difference between the ro
 The TangentBug algorithm is still better than the Bug2 algorithm. But the performance gap between the two algorithm didn't increase.
 
 </details>
+
+<summary> Evaluation </summary>
+
+The implemented algorithms are not working entirely faultless since it happens sometimes that robots get stuck or touch each other. But there is still optimation potential. Especially if a better way would be implemented to distinguish between static and dynamic obstacles. Than a more accurate collision avoidance strategy can be implemented as well. No matter what the cocktail algorithms show that simple algorithms like them can solve multi-robot-pathfinding scenarios as good as and sometimes better than complicated ones.
+
