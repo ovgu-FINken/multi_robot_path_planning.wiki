@@ -104,11 +104,16 @@ Because it sometimes happens that the distinction doesn't work, it isalso import
 
 ## Implementation
 <details>
-<summary> Integration with benchmark </summary>
+<summary> Integration with benchmark </summary> <br>
 Both algorithms can't be run without starting the benchmark because two topics of the benchmarks waypoint-controller are implemented directly into them. Its waypoint publisher publishes the targets to which the robots have to drive and its finished publisher publishes a boolean flag which depends on if the benchmark is completed or not. Besides the waypoint-controller two parameters, which are loaded to the parameter server during the benchmark launch, are also implemented into the cocktailparty nodes. These are the end_procedure parameter which defines how the robots will continue after they found all given targets and the wp_threshold parameter which defines how close the robots have to get to a target before its before it is considered as reached.
 </details>
 <details>
-<summary> Nodes, Namespaces, Topics </summary>
+<summary> Namespaces, Nodes and Topics </summary> <br>
+**Namespaces:**
+To navigate multiple robots independently, both, common and individual nodes are needed. Namespaces make it possible to create individual nodes. Here, one namespace belongs to one robot using the naming convention of "tb3_x/..." where x = 0,1,2,... .
+
+**Nodes and topics**
+Since one goal of the cocktailparty algorithms was to keep it simple only a few nodes and topics are needed for them.
 
 
 [Node graph for 4 robots](cocktailparty_res/rosgraph.png)
