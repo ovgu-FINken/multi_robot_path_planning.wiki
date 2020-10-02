@@ -116,6 +116,7 @@ Both algorithms can't be run without starting the benchmark because two topics o
 </details>
 <details>
 <summary> Parameters </summary>
+</details>
 
 ## Benchmark Results
 
