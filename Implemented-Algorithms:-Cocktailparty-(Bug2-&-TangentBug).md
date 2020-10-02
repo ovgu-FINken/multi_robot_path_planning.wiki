@@ -136,7 +136,14 @@ Since one goal of the cocktailparty algorithms was to keep it simple only a few 
 
 </details>
 <details>
-<summary> Parameters </summary>
+<summary> Parameters </summary> <br>
+
+All parameter can be found in `cocktailparty_algorithm/config/settings_Bug2.yml` and `cocktailparty_alogrithm/config/settings_TangentBug.yml` <br>
+
+
+
+
+
 </details>
 
 ## Benchmark Results
