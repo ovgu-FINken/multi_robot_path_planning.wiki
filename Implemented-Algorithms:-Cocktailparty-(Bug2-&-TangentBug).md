@@ -227,7 +227,7 @@ For complete log data and data processing, please, refer to the respective [csv 
 
 **TangentBug**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="450"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/cocktailparty_res/Tb3TBug.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/TB3TBug_2.png" width="450"/>
 
 **Observations:** <br>
 Both algorithms show almost the same outcome. That's because the TangentBug algorithm calculates almost the same path for the robot than the Bug2. This could be changed by increasing the vision_radius (an parameter of the TangentBug algorithm). But this wasn't be tested.<br>
@@ -269,7 +269,7 @@ Another thing which you can really good see in this diagrams is that there are o
 
 **TangentBug**
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="450"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/wiki/cocktailparty_res/2Rooms4RobotsTBug.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="450"/>
 
 **Observations:**
 You easily can see that the TangentBug algorithm works much better in the two-room-scenario than the Bug2 algorithm. That's mainly because there is no predefined moving direction in the TangentBug algorithm. The robots can choose there moving direction depending on which would be more efficient in the current situation. This will mostly avoid that the robots take detours to get to their goal.
