@@ -303,7 +303,7 @@ The TangentBug algorithm is still better than the Bug2 algorithm. But the perfor
 
 </details>
 
-<summary> Evaluation </summary>
+## Evaluation
 
 The implemented algorithms are not working entirely faultless since it happens sometimes that robots get stuck or touch each other. But there is still optimation potential. Especially if a better way would be implemented to distinguish between static and dynamic obstacles. Than a more accurate collision avoidance strategy can be implemented as well. No matter what the cocktail algorithms show that simple algorithms like them can solve multi-robot-pathfinding scenarios as good as and sometimes better than complicated ones.
 
