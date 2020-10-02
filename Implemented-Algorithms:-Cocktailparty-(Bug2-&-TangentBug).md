@@ -103,12 +103,19 @@ Because it sometimes happens that the distinction doesn't work, it isalso import
 </details>
 
 ## Implementation
+
 The cocktailparty algorithms are implemented in one simple node which interacts with gazebo and the benchmark.
+
 <details>
+
 <summary> Integration with benchmark </summary> <br>
-Both _cocktailparty_ algorithms can't be run without starting the benchmark because messages of the benchmarks _waypoint-controller_ are needed. On the one hand the node is publishing to the _waypoint-topic_ the targets to which the robots have to drive. On the other hand it is publishing a boolean flag to a finished-topic which gives the information whether the benchmark is completed or not. The _cocktailparty-node_ is subscribing these two topics. Besides the _waypoint-controller_, two parameters which are loaded to the parameter server during the benchmark launch, are also implemented in the _cocktailparty-nodes_. These are the end_procedure parameter which defines how the robots will continue after they found all given targets and the _wp_threshold_ parameter which defines how close the robots have to get to a target before it is considered as reached.
+
+Both cocktailparty algorithms can't be run without starting the benchmark because messages of the benchmarks waypoint-controller are needed. On the one hand the node is publishing to the waypoint-topic the targets to which the robots have to drive. On the other hand it is publishing a boolean flag to a finished-topic which gives the information whether the benchmark is completed or not. The cocktailparty-node is subscribing these two topics. Besides the waypoint-controller, two parameters which are loaded to the parameter server during the benchmark launch, are also implemented in the cocktailparty-nodes. These are the end_procedure parameter which defines how the robots will continue after they found all given targets and the wp_threshold parameter which defines how close the robots have to get to a target before it is considered as reached.
+
 </details>
+
 <details>
+
 <summary> Namespaces, Nodes and Topics </summary> <br>
 
 **Namespaces:**<br>
