@@ -174,23 +174,23 @@ For complete log data and data processing, please, refer to the respective [csv 
 
 **Bug2:**
 
-`robot_size: 0.2
-max_vel: 0.22
-rate: 20
-vision_radius: 3.5
-safety_distance:  0.4
-collision_scanner_size: 50`
+`robot_size: 0.2` <br>
+`max_vel: 0.22` <br>
+`rate: 20` <br>
+`vision_radius: 3.5` <br>
+`safety_distance:  0.4` <br>
+`collision_scanner_size: 50` <br>
 
 
 **TangentBug:**
  
-`robot_size: 0.2
-max_vel: 0.22
-rate: 20
-vision_radius: 1.5
-collision_scanner_size: 50
-safety_distance: 0.4
-wall_distance: 0.6`
+`robot_size: 0.2` <br>
+`max_vel: 0.22` <br>
+`rate: 20` <br>
+`vision_radius: 1.5` <br>
+`collision_scanner_size: 50` <br>
+`safety_distance: 0.4` <br>
+`wall_distance: 0.6` <br>
 
 
 </details>
@@ -272,9 +272,9 @@ Another thing which you can really good see in this diagrams is that there are o
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_1.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2RoomTBug_2.png" width="450"/>
 
 **Observations:**
-Even if the start of the TangentBug algorithm is much worse than the Bug2 algorithm, the TangentBug results in an overall better outcome since in this scenario it really matters in which direction the robots turn if they detect an obstacle. The bad beginning of the TangentBug can be explained by the bottle neck in the middle of the Two-Room-Scenario. The first goal of every robots is the one right or left next to them in the room on the other side. With the TangentBug all robots will move at the same time to the middle of the world which makes it hard for them to navigate through the crouded and narrow corridor. With the Bug2 algorithm just two robots will move to the middle of the world that's because every robot turns in the same direction if it detects an obstacle.
+You easily can see that the TangentBug algorithm works much better in the two-room-scenario than the Bug2 algorithm. That's mainly because there is no predefined moving direction in the TangentBug algorithm. The robots can choose there moving direction depending on which would be more efficient in the current situation. This will mostly avoid that the robots take detours to get to their goal.
 
-Another thing you can see in the diagrams is, that the difference between the robots regarding the time the robots need to finish the benchmark, is not that significant with the TangentBug than the Bug2. That's because with the Bug2 it depends on the starting position and the order of the goals on how fast the robot can finish the benchmark since the world is not symetric.<br>
+Another thing you can see in the diagrams is, that the difference between the robots regarding the time they need to finish the benchmark, is not that significant with the TangentBug than the Bug2. That's because with the Bug2 it depends on the starting position and the order of the goals, on how fast the robot can finish the benchmark since the world is not symmetric.<br>
 *For example tb3_3: This robot starts in the lower left. The first waypoint is in the lower right. Since the turning direction is defined as right, the robot has to drive along almost the whole outer wall of the world to get to its goal. In the diagram you can see that it needs much longer for the first goal than for example tb3_0. After reaching its goal tb3_3 has to drive to the upper left waypoint. Because it may hit the edge of the wall before reaching the goal and the turning direction is defined as right, the robot again has to drive along almost the whole outer wall to reach its goal. Tb3_3 needs again much more time for its second goal than all of the others (see diagram). But after that tb3_3 reaches the next two goals much faster because the turning direction fits to the travel direction.*
 
 </details>
@@ -304,6 +304,6 @@ Another thing you can see in the diagrams is, that the difference between the ro
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsBug2.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8RobotsTBug.png" width="450"/>
 
 **Observations:**
-The TangentBug algorithm is still better than the Bug2 algorithm. Just the end is a little bit out of order. The reason for that is that the despawning somehow didn't work with 8 robots with the TangentBug. Therefore, some deactivated robots before the last target made it difficult for the others to finish the benchmark.
+The TangentBug algorithm is still better than the Bug2 algorithm. But the performance gap between the two algorithm didn't increase.
 
 </details>
