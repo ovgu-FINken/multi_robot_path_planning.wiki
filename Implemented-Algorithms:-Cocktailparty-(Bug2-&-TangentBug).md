@@ -117,6 +117,11 @@ To navigate multiple robots independently, both, common and individual nodes are
 **Nodes and topics:**
 Since one goal of the cocktailparty algorithms was to keep it simple only a few nodes and topics are needed.
 
+Common nodes:
+
+
+Namespace nodes:
+
 
 [Node graph for 4 robots](cocktailparty_res/rosgraph.png)
 
