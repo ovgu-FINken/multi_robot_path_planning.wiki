@@ -143,13 +143,10 @@ All parameter can be found in `cocktailparty_algorithm/config/settings_Bug2.yml`
 * **robot_size** _--float_: Size of the robot  _(in meter)_
 * **max_vel** _--float_: Maximal velocity the robot can drive _(in meter per second)_
 * **rate** _--integer_: Frequency in which the node will publish to the cmd_vel topic.
-* **vision_radius** _--float_: How far the robot can sense. In Bug2 to eliminate infinity values of the scanner. In TangentBug mainly for calculating the next waypoints. _(in meters)_
-* **collision_scanner_size** --int: The angle of the scanners front area, which has the purpose to detect obstacles _(in degree)_
-* **safety_distance** --float: Minimal distance between two robots before collision avoidance will start _(in meter)_  
-* **wall_distance** --float: Just for TangentBug! To calculate next waypoint with a  minimal distance to the wall during motion_to_goal mode. _(in meter)_
-
-
-
+* **vision_radius** _--float_: How far the robot can sense. In Bug2 just for eliminate infinity values of the scanner. In TangentBug mainly for calculating the next waypoints. _(in meters)_
+* **collision_scanner_size** _--int_: The angle of the scanners front area, which has the purpose to detect obstacles _(in degree)_
+* **safety_distance** _--float_: Minimal distance between two robots before collision avoidance will start _(in meter)_  
+* **wall_distance** _--float_: Just for TangentBug! To calculate next waypoint with a  minimal distance to the wall during motion_to_goal mode. _(in meter)_
 
 </details>
 
@@ -159,11 +156,12 @@ All experiments on the cocktailparty algorithms were run 10 times (except for th
 
 **Overview**
 
-With 4 robots the DWA-Local-Planner clearly outperforms any of the other algorithms in the Two-Room-Scenario . The Bug2, TangentBug and the Collvoid-Local-Planner show an almost similar outcome. In the TB3-World on the other hand the Bug2 and TangentBug show a bit better result than the DWA-Local-Planner and any of the three outperform the Collvoid-Local-Planner.
+With 4 robots the DWA-Local-Planner  and the TangentBug clearly outperform the other two algorithms in the Two-Room-Scenario. The Bug2 and the Collvoid-Local-Planner show an almost similar outcome. In the TB3-World on the other hand the Bug2 and TangentBug show a bit better result than the DWA-Local-Planner and any of the three outperform the Collvoid-Local-Planner.
 
-<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="450"/> <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="450"/>
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Room4Robots.png" width="600"/> 
+<img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/Tb3World4Robots.png" width="600"/>
 
-If we take a look at the Two-Room-Scenario with 8 robots, we surprisingly recognize that both of the bug algorithms work significantly better than the other two algorithms. But since this is the result of just 1 benchmark run we should not make rash conclusions.
+Taking a look at the Two-Room-Scenario with 8 robots, shows that both of the bug algorithms work significantly better than the other two algorithms. The TangentBug algorithm works best. But since this is the result of just 1 benchmark run we should not make too rash conclusions.
 
 <img src="https://github.com/ovgu-FINken/multi_robot_path_planning/blob/cocktailparty_algorithm/cocktailparty_algorithm/res/pic/2Rooms8Robots.png" width="550"/>
 
@@ -172,14 +170,28 @@ For complete log data and data processing, please, refer to the respective [csv 
 **Details**
 
 <details>
-<summary> Parameter </summary>
+<summary> Parameters </summary>
 
-* Most important parameter for the benchmark is the maximum velocity = 0.22m/s
-* Especially for the TangentBug an important parameter is the vision_radius = 1m
-   * The smaller the robot more likely uses wall following mode.
-   * The bigger the robot more likely uses tangent mode.
-* For complete parameter set see Bug2 param file
-* For complete parameter set see TangentBug param file
+**Bug2:**
+
+`robot_size: 0.2
+max_vel: 0.22
+rate: 20
+vision_radius: 3.5
+safety_distance:  0.4
+collision_scanner_size: 50`
+
+
+**TangentBug:**
+ 
+`robot_size: 0.2
+max_vel: 0.22
+rate: 20
+vision_radius: 1.5
+collision_scanner_size: 50
+safety_distance: 0.4
+wall_distance: 0.6`
+
 
 </details>
 
