@@ -103,9 +103,10 @@ Because it sometimes happens that the distinction doesn't work, it isalso import
 </details>
 
 ## Implementation
+The cocktailparty algorithms are implemented in one simple node which interacts with gazebo and the benchmark.
 <details>
 <summary> Integration with benchmark </summary> <br>
-Both algorithms can't be run without starting the benchmark because two topics of the benchmarks waypoint-controller are implemented directly into them. Its waypoint publisher publishes the targets to which the robots have to drive and its finished publisher publishes a boolean flag which depends on if the benchmark is completed or not. Besides the waypoint-controller two parameters, which are loaded to the parameter server during the benchmark launch, are also implemented into the cocktailparty nodes. These are the end_procedure parameter which defines how the robots will continue after they found all given targets and the wp_threshold parameter which defines how close the robots have to get to a target before its before it is considered as reached.
+Both cocktailparty algorithms can't be run without starting the benchmark because messages of the benchmarks *waypoint-controller* are needed. On the one hand the node is publishing to the *waypoint-topic* the targets to which the robots have to drive. On the other hand it is publishing a boolean flag to a *finished-topic* which gives the information whether the benchmark is completed or not. The *cocktailparty-node* is subscribing these two topics. Besides the *waypoint-controller*, two parameters which are loaded to the parameter server during the benchmark launch, are also implemented in the *cocktailparty-nodes*. These are the *end_procedure* parameter which defines how the robots will continue after they found all given targets and the *wp_threshold* parameter which defines how close the robots have to get to a target before it is considered as reached.
 </details>
 <details>
 <summary> Namespaces, Nodes and Topics </summary> <br>
