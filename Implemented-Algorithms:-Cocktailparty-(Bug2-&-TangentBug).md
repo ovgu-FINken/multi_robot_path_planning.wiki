@@ -140,13 +140,13 @@ Since one goal of the cocktailparty algorithms was to keep it simple only a few 
 
 All parameter can be found in `cocktailparty_algorithm/config/settings_Bug2.yml` and `cocktailparty_alogrithm/config/settings_TangentBug.yml` <br>
 
-* robot_size _--float_: The size of the robot _(in meter)_
-* max_vel _--float_: The maximal velocity the robot can drive _(in meter per second)_
-* rate _--integer_: The rate in which the
-* vision_radius _--float_: How far the robot can sense. In Bug2 to eliminate infinity values of the scanner. In TangentBug mainly for calculating the next waypoints. _(in meters)_
-* collision_scanner_size --int: The angle of the scanners front area, which has the purpose to detect obstacles _(in degree)_
-* safety_distance --float: Minimal distance between two robots before collision avoidance will start _(in meter)_  
-* wall_distance --float: Just for TangentBug! To calculate next waypoint with a  minimal distance to the wall during motion_to_goal mode. _(in meter)_
+* **robot_size** _--float_: Size of the robot  _(in meter)_
+* **max_vel** _--float_: Maximal velocity the robot can drive _(in meter per second)_
+* **rate** _--integer_: Frequency in which the node will publish to the cmd_vel topic.
+* **vision_radius** _--float_: How far the robot can sense. In Bug2 to eliminate infinity values of the scanner. In TangentBug mainly for calculating the next waypoints. _(in meters)_
+* **collision_scanner_size** --int: The angle of the scanners front area, which has the purpose to detect obstacles _(in degree)_
+* **safety_distance** --float: Minimal distance between two robots before collision avoidance will start _(in meter)_  
+* **wall_distance** --float: Just for TangentBug! To calculate next waypoint with a  minimal distance to the wall during motion_to_goal mode. _(in meter)_
 
 
 
