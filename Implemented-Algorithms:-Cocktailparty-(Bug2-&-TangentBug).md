@@ -114,7 +114,7 @@ Both algorithms can't be run without starting the benchmark because two topics o
 To navigate multiple robots independently, both, common and individual nodes are needed. Namespaces make it possible to create individual nodes. Here, one namespace belongs to one robot using the naming convention of "tb3_x/..." where x = 0,1,2,... . <br>
 
 **Nodes and topics:**
-Since one goal of the cocktailparty algorithms was to keep it simple only a few nodes and topics are needed for them.
+Since one goal of the cocktailparty algorithms was to keep it simple only a few nodes and topics are needed.
 
 
 [Node graph for 4 robots](cocktailparty_res/rosgraph.png)
