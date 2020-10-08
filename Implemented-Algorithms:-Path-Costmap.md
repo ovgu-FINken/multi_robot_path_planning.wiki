@@ -1,10 +1,20 @@
 Welcome to multi-robot path planning with adapted costmaps based on path plans of the other robots!
 
 <!-- TOC START min:1 max:5 link:true asterisk:false update:true -->
+- [Introduction](#introduction)
+- [Validation](#validation)
+- [Background](#background)
 - [Implementation](#implementation)
   - [Parameters](#parameters)
   - [Introspection into the layer](#introspection-into-the-layer)
+- [Benchmark Results](#benchmark-results)
 <!-- TOC END -->
+
+## Introduction
+
+## Validation
+
+## Background
 
 ## Implementation
   ### Parameters
@@ -25,3 +35,5 @@ Not implemented: <br>
 
 
  ### Introspection into the layer
+
+## Benchmark Results
