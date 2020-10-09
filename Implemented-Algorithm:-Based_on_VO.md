@@ -28,7 +28,7 @@ The robots successfully swapped the positions with avg. time of ~7mins in Gazebo
 #### 16 Robots:
 The robots successfully swapped the positions with avg. time of ~20mins in Gazebo Simulation.
 
-###Benchmark Implementation
+### Benchmark Implementation
 The algorithm failed the benchmark because of the congested environment and static obstacles. The robots keep on colliding with static obstacles and get stuck there.
 
 ### Remarks
