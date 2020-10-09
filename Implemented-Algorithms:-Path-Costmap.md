@@ -12,7 +12,11 @@ Welcome to multi-robot path planning with adapted costmaps based on path plans o
 
 ## Introduction
 
+Instead of using an algorithm for pathplanning and setting goals on the way or overwriting the global or local plan this approach tries to use those plans. By knowing the plans from the other robots and inserting it into the costmap by visualisation through increased costs for crossing their paths the robot in question should use its own standard pathplanning or a different approach for pathplanning and just use the additional information for improvements in (short term) pathplanning and collision avoidance before it is necessary to react fast as the robots are already close to each other.
+
 ## Validation
+
+This approach might depend heavily on the robots environments and the relation of the width of area manipulation and the most narrow parts of the map in which the robots move. As some paths could be entirely blocked by one robot's path possibly leading to alternative (much) longer routes. Therefore it is necessary to validate the approach in much more environments, situations and parameters and alternating the influence on the costmap by iterating through the tests. As an additional parameter to be able to react to such circumstances "future steps" is introduced as the mapping of the robot's path's reach into the feature (or how much of the path is actually increasing the costmap).
 
 ## Background
 
@@ -37,3 +41,5 @@ Not implemented: <br>
  ### Introspection into the layer
 
 ## Benchmark Results
+
+Missing as for now.
