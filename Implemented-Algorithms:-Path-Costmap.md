@@ -20,6 +20,36 @@ This approach might depend heavily on the robots environments and the relation o
 
 ## Background
 
+<details>
+<summary>Costmap</summary>
+
+Costmaps are a visualisation of the robot's environment. The information for the costmap can be either known (static information), but also through scans by sensors and other means. In the following there is a visualisation taken from the [costmap_2d package](http://wiki.ros.org/costmap_2d/#Overview) about the structure of the costmap. Red are obstacles, blue is the inflation of those. The red polygon is the robot's footprint. 
+
+IMAGE HERE
+
+The basic costmap consists of the static layer, the obstacle (2D) or voxel (3D) layer and the inflation layer. In this approach an additional "path layer" or "navigation path layer" should be injected to visualise the paths of other robots.
+
+</details>
+<details>
+<summary>Global vs. local costmap</summary>
+
+In the following image you can see the turtlebot3.world. This world is used in the benchmark an in the image you can see the nine pillars in the center as "lethal" obstacles with a costmap value of 255 surrounded by inflated areas.
+
+IMAGE HERE
+
+You can also differ the costmap by global and local costmap. The global costmap stores information about the whole known area. The local costmap on the other side uses a "rolling window" moving with the robot's centre through the world. An example of a rolling window in contrast to the image before can be seen here:
+
+IMAGE HERE
+
+You can see that the robot inside the bounds of the local map is increasing the costmap. The robots outside these bounds are just visualised in RVIZ, but not seen in the local costmap of the observed robot.
+</details>
+
+<details>
+<summary>Social navigation layers: A similar approach</summary>
+There already exists another package, the ["social navigation layers"](http://wiki.ros.org/social_navigation_layers)package which increases the costmap. This package is scanning the environment for moving persons and adding it to the costmap.
+The "path_layer" on the other hand is getting information from other robots - therefore communication instead of information extraction through scanning is used. But besides the acquisition of their information the approaches are fairly similar. The passing layer used in this package is a possible extension of the "path layer", too. There it is called "side inflation", but it is not fully integrated yet.
+</details>
+
 ## Implementation
   ### Parameters
   All parameters used can be found in `robot_path_costmap/robot_path_costmap/cfg/`. They can be edited on runtime through dynamic-reconfigure (see [here](http://wiki.ros.org/dynamic_reconfigure) for the wiki).
