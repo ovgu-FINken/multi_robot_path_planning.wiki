@@ -46,7 +46,7 @@ You can see that the robot inside the bounds of the local map is increasing the 
 
 <details>
 <summary>Social navigation layers: A similar approach</summary>
-There already exists another package, the [social navigation layers](http://wiki.ros.org/social_navigation_layers)package which increases the costmap. This package is scanning the environment for moving persons and adding it to the costmap.
+There already exists another package, the ["social navigation layers"](http://wiki.ros.org/social_navigation_layers) package which increases the costmap. This package is scanning the environment for moving persons and adding it to the costmap.
 The "path_layer" on the other hand is getting information from other robots - therefore communication instead of information extraction through scanning is used. But besides the acquisition of their information the approaches are fairly similar. The passing layer used in this package is a possible extension of the "path layer", too. There it is called "side inflation", but it is not fully integrated yet.
 </details>
 
