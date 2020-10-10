@@ -16,7 +16,7 @@ Instead of using an algorithm for pathplanning and setting goals on the way or o
 
 ## Validation
 
-This approach might depend heavily on the robots environments and the relation of the width of area manipulation and the most narrow parts of the map in which the robots move. As some paths could be entirely blocked by one robot's path possibly leading to alternative (much) longer routes. Therefore it is necessary to validate the approach in much more environments, situations and parameters and alternating the influence on the costmap by iterating through the tests. As an additional parameter to be able to react to such circumstances "number of future steps" is introduced as the mapping of the robot's path's reach into the feature (or how much of the path is actually increasing the costmap).
+This approach might depend heavily on the robots environments and the relation of the width of area manipulation and the most narrow parts of the map in which the robots move. As some paths could be entirely blocked by one robot's path possibly leading to alternative (much) longer routes. Therefore it is necessary to validate the approach in much more environments, situations and parameters and alternating the influence on the costmap by iterating through the tests. As an additional parameter to be able to react to such circumstances "max number of future steps" is introduced as the mapping of the robot's path's reach into the feature (or how much of the path is actually increasing the costmap).
 
 ## Background
 
@@ -54,12 +54,12 @@ The "path_layer" on the other hand is getting information from other robots - th
   ### Parameters
   All parameters used can be found in `robot_path_costmap/robot_path_costmap/cfg/`. They can be edited on runtime through dynamic-reconfigure (see [here](http://wiki.ros.org/dynamic_reconfigure) for the wiki).
 
-* *enabled* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Whether to apply this layer or not. <br>
-* *filter_strength* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines how much of the calculated kernel value is added to the costmap. Kernel values are smaller than 1 (normalized by the sum of all kernel elements resulting that the sum of all elements is 1) and are multiplied by *filter_strength* representing a scaled gauss kernel. <br>
-* *filter_size*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines the size of the kernel. The resolution is 0.050000 meters / pixel. Therefore 4 pixels are needed for robot itself. The size should be an odd number and at least 9 (default) as a buffer. Minimum might be decreased with more experience about the behaviour. <br>
-* *number_of_future_steps* -- Defines how much steps of the path are influencing the costmap. The influence is linearly decreasing.
-* *gauss_sigma*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines sigma of the gauss kernel. <br>
-* *gauss_s* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines 'var' of's' of the gauss kernel formula (s=var*sigma^2). <br>
+* *enabled* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Whether to apply this layer or not. <br>
+* *filter_strength* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines how much of the calculated kernel value is added to the costmap. Kernel values are smaller than 1 (normalized by the sum of all kernel elements resulting that the sum of all elements is 1) and are multiplied by *filter_strength* representing a scaled gauss kernel. <br>
+* *filter_size*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines the size of the kernel. The resolution is 0.050000 meters / pixel. Therefore 4 pixels are needed for robot itself. The size should be an odd number and at least 9 (default) as a buffer. Minimum might be decreased with more experience about the behaviour. <br>
+* *max_number_of_future_steps* -- Defines how much steps of the path are influencing the costmap. The influence is linearly decreasing.
+* *gauss_sigma*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines sigma of the gauss kernel. <br>
+* *gauss_s* &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -- Defines 'var' of's' of the gauss kernel formula (s=var*sigma^2). <br>
 
 Not implemented: <br>
 * *side_inflation*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-- Whether to apply the side inflation or not. This increases the costmap on the other robot's left side of the costmap additionally to encourage the robot to pass on the other side. <br>
