@@ -73,4 +73,104 @@ When updating the layer, at first the layer resets to zero costs. All currently 
 
 ## Benchmark Results
 
-Missing as for now.
+Turtlebot3 World was run 20 times and Two Rooms were run 21 times with 4 robots. The Two rooms scenario with 8 robots was run only 10 times.
+
+  ### Overview
+  
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/comparison.png)
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/comparison8.png)
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/comparison4-8.png)
+  
+
+  ### Details
+  * For complete log data and data processing, please, refer to the respective [csv and Excel files](hhttps://github.com/ovgu-FINken/multi_robot_path_planning/tree/layer_injection/robot_path_costmap/benchmark_results). csv-files are located in the folders sorted by world (and number of robots), Excel-files are located in the excel-folder.
+  <details>
+  <summary> Params </summary>
+
+  #### Params
+  * Most important parameter for the benchmark is the maximum velocity = 0.22
+  * For complete parameter set see dwa planner's [param files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/layer_injection/robot_path_costmap/collvoid_turtlebot/params_dwa_planner). For more information, see the [branch](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/collvoid/collvoid-melodic) in which the used algorithm was made.
+  * Benchmark-settings, which are shown for each test situation separately in the following, can be looked at [here](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/benchmark/settings/settings.json).
+  
+  </details>
+
+  <details>
+  <summary> TB3 World </summary>
+
+  ### TB3 World
+  #### Benchmark Settings
+  `({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 5,
+  "formation": "dense_block",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "turtlebot3.world",
+  "wp_threshold": 0.2,
+  "wp_map": "tb3_edge",
+  "rounds": 1,
+  "end_procedure": "idle",
+  "include_start_time": false
+  })`
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/tb3_path_costmap_5.png)
+
+  </details>
+
+  <details>
+  <summary> Two-Rooms World (4 robots) </summary>
+
+  ### 2-Room World: 4 robots
+  #### Benchmark Settings
+  `({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 4,
+  "formation": "two_rooms",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "tworooms.world",
+  "wp_threshold": 0.2,
+  "wp_map": "two_rooms",
+  "rounds": 1,
+  "end_procedure": "despawn",
+  "include_start_time": false
+  })`
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/tworooms_path_costmap_4.png)
+
+
+  </details>
+
+  <details>
+  <summary> Two-Rooms World (8 robots) </summary>
+
+  ### 2-Room World: 8 robots
+  #### Benchmark Settings
+  `({
+  "model_name": "turtlebot3", 
+  "model_type": "burger",
+  "namespace": "tb3_",
+  "number_of_robots": 8,
+  "formation": "two_rooms",
+  "distance": 0.3,
+  "position": [1.5, 0.5, 0.5],
+  "orientation": [0.0, 0.0, 0.0],
+  "world": "tworooms.world",
+  "wp_threshold": 0.2,
+  "wp_map": "two_rooms",
+  "rounds": 1,
+  "end_procedure": "despawn",
+  "include_start_time": false
+  })`
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/tworooms_path_costmap_8.png)
+
+  </details>
