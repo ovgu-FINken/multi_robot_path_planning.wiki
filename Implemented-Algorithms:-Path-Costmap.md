@@ -85,7 +85,7 @@ Turtlebot3 World was run 20 times and Two Rooms were run 21 times with 4 robots.
   
 
   ### Details
-  * For complete log data and data processing, please, refer to the respective [csv and Excel files](hhttps://github.com/ovgu-FINken/multi_robot_path_planning/tree/layer_injection/robot_path_costmap/benchmark_results). csv-files are located in the folders sorted by world (and number of robots), Excel-files are located in the excel-folder.
+  * For complete log data and data processing, please, refer to the respective [csv and Excel files](https://github.com/ovgu-FINken/multi_robot_path_planning/tree/layer_injection/robot_path_costmap/benchmark_results). csv-files are located in the folders sorted by world (and number of robots), Excel-files are located in the excel-folder. 
   <details>
   <summary> Params </summary>
 
