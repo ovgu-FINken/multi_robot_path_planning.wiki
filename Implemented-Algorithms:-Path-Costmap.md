@@ -205,7 +205,7 @@ Another occuring problem is the high percentage of robots who don't even reach t
 
 In about 10% of all test runs the test had to be interrupted as the goal controller didn't start properly:
 
-https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/send_goal_crash.PNG
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/send_goal_crash.PNG)
 
 A increase on the costmap by the path can be seen here:
 
