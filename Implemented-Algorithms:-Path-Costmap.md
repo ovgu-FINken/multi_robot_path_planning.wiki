@@ -39,7 +39,7 @@ In the following image you can see the turtlebot3.world. This world is used in t
 
 You can also differ the costmap by global and local costmap. The global costmap stores information about the whole known area. The local costmap on the other side uses a "rolling window" moving with the robot's centre through the world. An example of a rolling window in contrast to the image before can be seen here:
 
-![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/turtlebot3_world_global_view.png)
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/rolling_window.png)
 
 You can see that the robot inside the bounds of the local map is increasing the costmap. The robots outside these bounds are just visualised in RVIZ, but not seen in the local costmap of the observed robot.
 </details>
@@ -210,4 +210,6 @@ In about 10% of all test runs the test had to be interrupted as the goal control
 A increase on the costmap by the path can be seen here:
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/path.png)
+
+Some hard coded fragments (robots' names and namespaces, number of robots limited to 8) has to be replaced in the future to react more dynamically to these values. Additionally, the side inflation which might help in close contact situations, is not fully implemented yet.
   </details>
