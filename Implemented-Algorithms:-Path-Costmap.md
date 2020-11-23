@@ -25,7 +25,7 @@ This approach might depend heavily on the robots environments and the relation o
 
 Costmaps are a visualisation of the robot's environment. The information for the costmap can be either known (static information), but also through scans by sensors and other means. In the following there is a visualisation taken from the [costmap_2d package](https://wiki.ros.org/costmap_2d/#Overview) about the structure of the costmap. Red are obstacles, blue is the inflation of those. The red polygon is the robot's footprint. 
 
-IMAGE HERE
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/footprint.png)
 
 The basic costmap consists of the static layer, the obstacle (2D) or voxel (3D) layer and the inflation layer. In this approach an additional "path layer" or "navigation path layer" should be injected to visualise the paths of other robots.
 
@@ -35,11 +35,11 @@ The basic costmap consists of the static layer, the obstacle (2D) or voxel (3D) 
 
 In the following image you can see the turtlebot3.world. This world is used in the benchmark an in the image you can see the nine pillars in the center as "lethal" obstacles with a costmap value of 255 surrounded by inflated areas.
 
-IMAGE HERE
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/turtlebot3_world_global_view.png)
 
 You can also differ the costmap by global and local costmap. The global costmap stores information about the whole known area. The local costmap on the other side uses a "rolling window" moving with the robot's centre through the world. An example of a rolling window in contrast to the image before can be seen here:
 
-IMAGE HERE
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/turtlebot3_world_global_view.png)
 
 You can see that the robot inside the bounds of the local map is increasing the costmap. The robots outside these bounds are just visualised in RVIZ, but not seen in the local costmap of the observed robot.
 </details>
@@ -70,7 +70,9 @@ Not implemented: <br>
 
 When using the path layer the robot subscribes to the global and local plans of the other robots. Each time, a new plan is published, the layer checks if the plan is actually new. If this is the case the costmap gets updated by calling UpdateCosts(). This means, differently from the other layers, that the layer is not manipulated each time the other layers are updated in a high frequency as the plans should not change that often. This saves computational costs; and because of the high frequency of the updates in the other layers, the information of the recently updated path layer is quickly known in the master layer and therefore impacting the path planning efficiently.
 
-When updating the layer, at first the layer resets to zero costs. All currently known paths are then added to the costmap for a fresh start. For each path the list of positions is extracted from the navigation message. The *max_number_of_future_steps* is limiting how much of these values are used further on. They are then converted into the coordination system of the costmap. To sum up costs around each position a gaussian kernel is centered on this position and the results are then added. If *side_inflation* is true, the robot's orientation is used to add a second smaller cost increase on its side to help when directly passing another robot. *filter_strength* is influencing how much the layer is influencing the master layer in total. and *filter_size* needs to be adapted to the callenges of a specific world or environment. With many narrow and long regions in the area a small size is beneficial. Otherwise high costs could prevent most robots from moving while only one at a time is trying to reach its goal. On the other hand this can prevent collisions inside the narrow passages with a robot waiting outside the bottleneck. In a free space larger *filter_sizes* are useful to create a larger buffer zone around the robot's path. In the end especially the *filter_size* needs to tuned finely, but also can end up with improving collision avoidance if it was possible to adapt well to the area's circumstances.
+When updating the layer, at first the layer resets to zero costs. All currently known paths are then added to the costmap for a fresh start. For each path the list of positions is extracted from the navigation message. The *max_number_of_future_steps* is limiting how much of these values are used further on. They are then converted into the coordination system of the costmap. To sum up costs around each position a gaussian kernel is centered on this position and the results are then added. If *side_inflation* is true, the robot's orientation is used to add a second smaller cost increase on its side to help when directly passing another robot.<sup>1</sup> *filter_strength* is influencing how much the layer is influencing the master layer in total. and *filter_size* needs to be adapted to the callenges of a specific world or environment. With many narrow and long regions in the area a small size is beneficial. Otherwise high costs could prevent most robots from moving while only one at a time is trying to reach its goal. On the other hand this can prevent collisions inside the narrow passages with a robot waiting outside the bottleneck. In a free space larger *filter_sizes* are useful to create a larger buffer zone around the robot's path. In the end especially the *filter_size* needs to tuned finely, but also can end up with improving collision avoidance if it was possible to adapt well to the area's circumstances.
+
+<sup>1</sup> - NOT YET IMPLEMENTED
 
 ## Benchmark Results
 
@@ -78,9 +80,15 @@ Turtlebot3 World was run 20 times and Two Rooms were run 21 times with 4 robots.
 
   ### Overview
   
+In both worlds the path costmap seems to improve the results from the dwa local planner as it is needing less time in average.
+
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/comparison.png)
 
+Even with eight robots solo dwa seems to be slower.
+
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/comparison8.png)
+
+In the following four and eight robots are compared again in the two rooms world with results from dwa and dwa+path costmap.
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/comparison4-8.png)
   
@@ -174,4 +182,32 @@ Turtlebot3 World was run 20 times and Two Rooms were run 21 times with 4 robots.
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/diagrams/tworooms_path_costmap_8.png)
 
+  </details>
+
+  <details>
+  <summary>Conclusion</summary>
+
+  When you're looking closer into the results and compare it to the dwa local planner, two patterns strike the eye across all test situations. Firstly, the time to get to the first waypoint is higher by 50 to 80%. Secondly, afterwards the robots are reaching the other waypoints much quicker.
+
+The first phenomenon can be explained by various problems of the robots to get started. One is "'tb3_x/odom' passed to lookupTransform argument target frame does not exist." 'tb3_x/odom' with x as another robot's id is the topic corresponsing to the coordinate system centered in the center of the map. It is used to transform the positions of the path plan of one robot to the coordinate system of the robot calculating its costmap at that moment. All robots have roughly (based on their scans' quality) the same position and orientation for this coordinate system to enable transformation calculations. This warning is preventing the robot from moving resulting in waiting time. At some point the robot is finally getting in most cases the target frame and then starts moving.
+
+Additionally many paths could not be used due to transformation errors. This could be seen during the tests exemplarily for the 'tb3_2/odom' to 'map' transformations which were catched with x and y being -100. When the transformation failed then it failed for all transformations of one path. This and the aforementioned problem are seen here:
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/problems1.png)
+
+Working position calculations looked like this:
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/steps_transformed.png)
+
+Another occuring problem is the high percentage of robots who don't even reach the first waypoint by aborting before. This happens after all recovery methods couldn't get the robot a valid plan. The dense block starting formation is causing this as the costmap in the surrounding of the robot is increased a lot due to the other robots tries to plan their path. Generally the robots had big problems when coming to close and needed a lot of time to move on again freely.
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/Aborting.png)
+
+In about 10% of all test runs the test had to be interrupted as the goal controller didn't start properly:
+
+https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/send_goal_crash.PNG
+
+A increase on the costmap by the path can be seen here:
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/path.png)
   </details>
