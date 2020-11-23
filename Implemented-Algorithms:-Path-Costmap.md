@@ -191,6 +191,8 @@ In the following four and eight robots are compared again in the two rooms world
 
 The first phenomenon can be explained by various problems of the robots to get started. One is "'tb3_x/odom' passed to lookupTransform argument target frame does not exist." 'tb3_x/odom' with x as another robot's id is the topic corresponsing to the coordinate system centered in the center of the map. It is used to transform the positions of the path plan of one robot to the coordinate system of the robot calculating its costmap at that moment. All robots have roughly (based on their scans' quality) the same position and orientation for this coordinate system to enable transformation calculations. This warning is preventing the robot from moving resulting in waiting time. At some point the robot is finally getting in most cases the target frame and then starts moving.
 
+This was especially a problem with eight robots as a missing target frame is influencing seven out of eight robots (except the robot whose frame is missing) and a higher probability of occurence as there are eight robots and not just four which have a certain chance of causing this situation.
+
 Additionally many paths could not be used due to transformation errors. This could be seen during the tests exemplarily for the 'tb3_2/odom' to 'map' transformations which were catched with x and y being -100. When the transformation failed then it failed for all transformations of one path. This and the aforementioned problem are seen here:
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/problems1.png)
@@ -199,13 +201,17 @@ Working position calculations looked like this:
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/steps_transformed.png)
 
-Another occuring problem is the high percentage of robots who don't even reach the first waypoint by aborting before. This happens after all recovery methods couldn't get the robot a valid plan. The dense block starting formation is causing this as the costmap in the surrounding of the robot is increased a lot due to the other robots tries to plan their path. Generally the robots had big problems when coming to close and needed a lot of time to move on again freely.
+Another occuring problem is the high percentage of robots who don't even reach the first waypoint by aborting before and "Could not get me" warning messages from the dwa local planner. This happens after all recovery methods couldn't get the robot a valid plan. The dense block starting formation is causing this as the costmap in the surrounding of the robot is increased a lot due to the other robots tries to plan their path. Generally the robots had big problems when coming to close and needed a lot of time to move on again freely.
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/Aborting.png)
 
 In about 10% of all test runs the test had to be interrupted as the goal controller didn't start properly:
 
 ![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/send_goal_crash.PNG)
+
+In very rare cases the costmap somehow rotated slightly:
+
+![](https://github.com/ovgu-FINken/multi_robot_path_planning/blob/layer_injection/robot_path_costmap/benchmark_results/wiki_images/map_rotation.png)
 
 A increase on the costmap by the path can be seen here:
 
